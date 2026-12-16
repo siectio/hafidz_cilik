@@ -1703,7 +1703,7 @@
       try {
         speechRecognition = new SpeechRecognitionAPI();
         speechRecognition.lang = 'ar-SA';
-        speechRecognition.continuous = true;
+        speechRecognition.continuous = false; // Lebih stabil di HP Android/iOS & tidak menduplikasi kata
         speechRecognition.interimResults = true;
 
         isRecordingRecite = true;
@@ -1716,18 +1716,25 @@
         document.getElementById('micStatusText').innerHTML = '<span class="text-rose-600">🔴 Sedang mendengarkan bacaan adik...</span> Bacakan sampai selesai lalu tekan tombol merah!';
 
         speechRecognition.onresult = (event) => {
-          let interim = '';
-          for (let i = event.resultIndex; i < event.results.length; i++) {
+          let currentSessionFinal = '';
+          let currentSessionInterim = '';
+          for (let i = 0; i < event.results.length; i++) {
             const transcript = event.results[i][0].transcript;
             if (event.results[i].isFinal) {
-              finalTranscriptArabic += ' ' + transcript;
+              currentSessionFinal += ' ' + transcript;
             } else {
-              interim += transcript;
+              currentSessionInterim += ' ' + transcript;
             }
           }
-          interimTranscriptArabic = interim;
+          if (currentSessionFinal.trim()) {
+            finalTranscriptArabic = (finalTranscriptArabic + ' ' + currentSessionFinal).trim();
+          }
+          interimTranscriptArabic = currentSessionInterim.trim();
+
           const combined = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
-          document.getElementById('liveTranscriptText').textContent = combined || 'Mendengarkan...';
+          if (combined) {
+            document.getElementById('liveTranscriptText').textContent = combined;
+          }
         };
 
         speechRecognition.onerror = (event) => {
@@ -1738,15 +1745,25 @@
             document.getElementById('infoModalText').textContent = 'Silakan izinkan akses mikrofon di pengaturan browser (ikon gembok di bilah alamat) agar aplikasi bisa mendengar bacaan adik.';
             document.getElementById('infoModal').classList.remove('hidden');
           } else if (event.error === 'no-speech' && isRecordingRecite) {
-            // Biarkan tetap menyala menunggu suara anak
-            document.getElementById('liveTranscriptText').textContent = 'Menunggu suara adik...';
+            if (!finalTranscriptArabic && !interimTranscriptArabic) {
+              document.getElementById('liveTranscriptText').textContent = 'Menunggu suara adik...';
+            }
           }
         };
 
         speechRecognition.onend = () => {
-          // Otomatis sambung lagi selama anak belum menekan tombol "Selesai Baca & Cek"
+          // Simpan sisa teks interim jika sesi jeda otomatis saat anak mengambil napas
+          if (interimTranscriptArabic.trim()) {
+            finalTranscriptArabic = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
+            interimTranscriptArabic = '';
+          }
+          // Otomatis sambung sesi berikutnya selama tombol "Selesai Baca" belum ditekan
           if (isRecordingRecite) {
-            try { speechRecognition.start(); } catch (e) {}
+            setTimeout(() => {
+              if (isRecordingRecite && speechRecognition) {
+                try { speechRecognition.start(); } catch (e) {}
+              }
+            }, 120);
           }
         };
 
@@ -1756,7 +1773,7 @@
         return;
       }
 
-      // Rekam audio fisik sebagai fitur pendamping (dengan deteksi mimeType otomatis untuk Chrome & Safari)
+      // Rekam audio fisik sebagai fitur pendamping
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1777,10 +1794,9 @@
             }
             stream.getTracks().forEach(track => track.stop());
           };
-          mediaRecorder.start(250); // Simpan potongan audio tiap 250ms agar tidak hilang saat dihentikan
+          mediaRecorder.start(250);
         }
       } catch (err) {
-        // Jika perangkat membatasi dual-mic (Android tertentu), SpeechRecognition tetap berjalan normal
         mediaRecorder = null;
       }
     }
@@ -1788,6 +1804,12 @@
     // Selesai membaca -> Evaluasi seluruh bacaan anak
     function stopRecitationRecording() {
       isRecordingRecite = false;
+
+      // Amankan teks terakhir dari kotak live transcript sebelum engine dimatikan
+      const liveBoxText = document.getElementById('liveTranscriptText').textContent.trim();
+      const validLiveText = (liveBoxText === '...' || liveBoxText === 'Mendengarkan...' || liveBoxText === 'Menunggu suara adik...') ? '' : liveBoxText;
+      const snapshotTranscript = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim() || validLiveText;
+
       if (speechRecognition) {
         try { speechRecognition.stop(); } catch (e) {}
       }
@@ -1799,24 +1821,22 @@
       document.getElementById('startReciteBtn').classList.remove('hidden');
       document.getElementById('micStatusText').textContent = 'Evaluasi selesai! Lihat hasil warna bacaan di bawah.';
 
-      // Buka teks target agar anak bisa melihat kata mana yang hijau/kuning/merah
       if (isReciteTextHidden) {
         toggleReciteTextVisibility();
       }
 
-      // Beri jeda singkat 250ms agar transkrip terakhir & blob audio selesai diproses
       setTimeout(() => {
-        const spokenFull = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
-        evaluateRecitation(spokenFull);
-      }, 250);
+        const latestCombined = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim() || snapshotTranscript;
+        evaluateRecitation(latestCombined);
+      }, 300);
     }
 
-    // Normalisasi huruf Arab (menghapus harakat, tanda waqaf, dan menyamakan variasi hamzah/alif)
+    // Normalisasi huruf Arab Utsmani -> Ejaan Standar agar cocok 100% dengan output SpeechRecognition
     function normalizeArabic(str) {
       return str
-        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') // Hapus harakat & tanda waqaf
+        .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') // Hapus semua harakat, tasydid, sukun, alif khanjariyah & tanda waqaf
         .replace(/﴿[٠-٩0-9]+﴾/g, '') // Hapus nomor ayat
-        .replace(/[إأآٱ]/g, 'ا') // Samakan bentuk Alif
+        .replace(/[إأآٱ]/g, 'ا') // Samakan semua bentuk Alif & Hamzah Wasal
         .replace(/ى/g, 'ي') // Samakan Alif Maqsurah & Ya
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
