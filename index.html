@@ -441,6 +441,9 @@
           </button>
         </div>
 
+        <!-- Daftar Bagian / Ayat yang Perlu Diulang -->
+        <div id="reciteFixList" class="hidden bg-white/95 rounded-2xl p-3.5 text-sm font-bold text-slate-700 mb-3 border-2 border-amber-200 flex flex-wrap items-center gap-2"></div>
+
         <!-- Catatan Tajwid & Tombol Aksi Orang Tua -->
         <div class="bg-white/90 rounded-2xl p-3 text-xs sm:text-sm text-slate-600 mb-4 border border-slate-200">
           💡 <strong>Tips Tajwid & Makhraj:</strong> Dengarkan perbandingan audio di atas bersama Ayah/Bunda untuk memastikan panjang-pendek (<em>Mad</em>) dan dengung (<em>Ghunnah</em>) sudah sesuai bacaan Syekh Mishary Rashid.
@@ -1483,13 +1486,51 @@
     // Variabel SpeechRecognition & Audio Recorder
     let speechRecognition = null;
     let isRecordingRecite = false;
-    let finalTranscriptArabic = '';
-    let interimTranscriptArabic = '';
     let mediaRecorder = null;
-    let recordedAudioChunks = [];
     let recordedChildAudioUrl = null;
     let childPlaybackAudio = null;
     let starClaimedForCurrent = false;
+
+    let recSession = 0;      // naik tiap start/stop agar callback sesi lama diabaikan
+    let committedText = '';  // teks dari sesi pengenalan yang sudah selesai
+    let sessionText = '';    // teks sesi pengenalan yang sedang berjalan
+    let recFailCount = 0;    // sesi berturut-turut tanpa hasil (cegah loop restart tanpa akhir)
+    let recLang = 'ar-SA';
+    let lastRecError = '';
+    let stopWaiter = null;
+    let micStream = null;
+
+    const WORD_CLS = {
+      g: 'inline-block bg-emerald-100 text-emerald-900 border-b-4 border-emerald-500 px-2 py-0.5 rounded-xl mx-0.5 my-1',
+      y: 'inline-block bg-amber-100 text-amber-900 border-b-4 border-amber-400 px-2 py-0.5 rounded-xl mx-0.5 my-1',
+      r: 'inline-block bg-rose-100 text-rose-900 border-b-4 border-rose-500 px-2 py-0.5 rounded-xl mx-0.5 my-1'
+    };
+
+    function showInfo(title, text) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalText').textContent = text;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function showLiveTranscript() {
+      const t = (committedText + ' ' + sessionText).trim();
+      document.getElementById('liveTranscriptText').textContent = t || 'Menunggu suara adik...';
+    }
+
+    function failRecording(title, text) {
+      stopRecitationCleanup();
+      resetRecitationState();
+      showInfo(title, text);
+    }
+
+    function releaseMic() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try { mediaRecorder.stop(); } catch (e) {}   // onstop yang mematikan track mikrofon
+      } else if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+      }
+      micStream = null;
+    }
 
     function openRecitationSetup() {
       stopAllMurattal();
@@ -1632,13 +1673,16 @@
 
     function resetRecitationState() {
       starClaimedForCurrent = false;
-      finalTranscriptArabic = '';
-      interimTranscriptArabic = '';
+      committedText = '';
+      sessionText = '';
       document.getElementById('reciteEvaluationCard').classList.add('hidden');
+      document.getElementById('reciteFixList').classList.add('hidden');
       document.getElementById('liveTranscriptBox').classList.add('hidden');
       document.getElementById('liveTranscriptText').textContent = '...';
       document.getElementById('startReciteBtn').classList.remove('hidden');
-      document.getElementById('stopReciteBtn').classList.add('hidden');
+      const stopBtn = document.getElementById('stopReciteBtn');
+      stopBtn.classList.add('hidden');
+      stopBtn.disabled = false;
       document.getElementById('micStatusText').textContent = 'Tekan tombol hijau di bawah, lalu bacakan sampai selesai baru tekan Selesai.';
 
       const approveBtn = document.getElementById('approveReciteBtn');
@@ -1660,14 +1704,16 @@
     }
 
     function stopRecitationCleanup() {
+      recSession++;
       isRecordingRecite = false;
+      stopWaiter = null;
       if (speechRecognition) {
-        try { speechRecognition.stop(); } catch (e) {}
+        const r = speechRecognition;
         speechRecognition = null;
+        r.onresult = r.onerror = r.onend = null;
+        try { r.abort(); } catch (e) {}
       }
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        try { mediaRecorder.stop(); } catch (e) {}
-      }
+      releaseMic();
       if (childPlaybackAudio) {
         childPlaybackAudio.pause();
         childPlaybackAudio = null;
@@ -1679,285 +1725,318 @@
       goHome();
     }
 
-    // Mulai merekam suara anak + Web Speech Recognition (ar-SA)
     async function startRecitationRecording() {
       stopAllMurattal();
+      stopRecitationCleanup();
       resetRecitationState();
 
-      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognitionAPI) {
-        document.getElementById('infoModalTitle').textContent = 'Browser Belum Mendukung';
-        document.getElementById('infoModalText').textContent = 'Fitur pengenalan suara Arab membutuhkan Google Chrome, Microsoft Edge, atau Safari versi terbaru.';
-        document.getElementById('infoModal').classList.remove('hidden');
+      const API = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!API) {
+        showInfo('Browser Belum Mendukung', 'Pengenalan suara Arab membutuhkan Google Chrome, Microsoft Edge, atau Safari versi terbaru (bukan browser di dalam aplikasi seperti WhatsApp/Instagram).');
         return;
       }
 
-      // Reset file rekaman suara anak sebelumnya
-      recordedAudioChunks = [];
+      const mySession = ++recSession;
+      committedText = '';
+      sessionText = '';
+      recFailCount = 0;
+      recLang = 'ar-SA';
+      lastRecError = '';
       if (recordedChildAudioUrl) {
         URL.revokeObjectURL(recordedChildAudioUrl);
         recordedChildAudioUrl = null;
       }
+      isRecordingRecite = true;
 
-      // Jalankan SpeechRecognition terlebih dahulu agar tidak bentrok hak akses mic di Android/iOS
-      try {
-        speechRecognition = new SpeechRecognitionAPI();
-        speechRecognition.lang = 'ar-SA';
-        speechRecognition.continuous = false; // Lebih stabil di HP Android/iOS & tidak menduplikasi kata
-        speechRecognition.interimResults = true;
+      document.getElementById('startReciteBtn').classList.add('hidden');
+      document.getElementById('stopReciteBtn').classList.remove('hidden');
+      document.getElementById('liveTranscriptBox').classList.remove('hidden');
+      document.getElementById('liveTranscriptText').textContent = 'Menunggu suara adik...';
+      document.getElementById('micStatusText').innerHTML = '<span class="text-rose-600">🔴 Sedang mendengarkan bacaan adik...</span> Bacakan sampai selesai lalu tekan tombol merah!';
 
-        isRecordingRecite = true;
-        finalTranscriptArabic = '';
-        interimTranscriptArabic = '';
+      startEngine(API, mySession);
+      startChildRecorder(mySession);
+    }
 
-        document.getElementById('startReciteBtn').classList.add('hidden');
-        document.getElementById('stopReciteBtn').classList.remove('hidden');
-        document.getElementById('liveTranscriptBox').classList.remove('hidden');
-        document.getElementById('micStatusText').innerHTML = '<span class="text-rose-600">🔴 Sedang mendengarkan bacaan adik...</span> Bacakan sampai selesai lalu tekan tombol merah!';
+    function startEngine(API, mySession) {
+      if (!isRecordingRecite || mySession !== recSession) return;
+      const r = new API();
+      speechRecognition = r;
+      r.lang = recLang;
+      r.continuous = true;
+      r.interimResults = true;
+      sessionText = '';
 
-        speechRecognition.onresult = (event) => {
-          let currentSessionFinal = '';
-          let currentSessionInterim = '';
-          for (let i = 0; i < event.results.length; i++) {
-            const transcript = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              currentSessionFinal += ' ' + transcript;
-            } else {
-              currentSessionInterim += ' ' + transcript;
-            }
-          }
-          if (currentSessionFinal.trim()) {
-            finalTranscriptArabic = (finalTranscriptArabic + ' ' + currentSessionFinal).trim();
-          }
-          interimTranscriptArabic = currentSessionInterim.trim();
+      r.onresult = (e) => {
+        // Susun ulang dari SEMUA hasil sesi ini (bukan ditambah) -> tidak ada kata ganda
+        let t = '';
+        for (let i = 0; i < e.results.length; i++) t += ' ' + e.results[i][0].transcript;
+        sessionText = t.trim();
+        if (sessionText) recFailCount = 0;
+        showLiveTranscript();
+      };
 
-          const combined = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
-          if (combined) {
-            document.getElementById('liveTranscriptText').textContent = combined;
-          }
-        };
-
-        speechRecognition.onerror = (event) => {
-          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-            stopRecitationCleanup();
-            resetRecitationState();
-            document.getElementById('infoModalTitle').textContent = 'Akses Mikrofon Ditolak';
-            document.getElementById('infoModalText').textContent = 'Silakan izinkan akses mikrofon di pengaturan browser (ikon gembok di bilah alamat) agar aplikasi bisa mendengar bacaan adik.';
-            document.getElementById('infoModal').classList.remove('hidden');
-          } else if (event.error === 'no-speech' && isRecordingRecite) {
-            if (!finalTranscriptArabic && !interimTranscriptArabic) {
-              document.getElementById('liveTranscriptText').textContent = 'Menunggu suara adik...';
-            }
-          }
-        };
-
-        speechRecognition.onend = () => {
-          // Simpan sisa teks interim jika sesi jeda otomatis saat anak mengambil napas
-          if (interimTranscriptArabic.trim()) {
-            finalTranscriptArabic = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
-            interimTranscriptArabic = '';
-          }
-          // Otomatis sambung sesi berikutnya selama tombol "Selesai Baca" belum ditekan
-          if (isRecordingRecite) {
-            setTimeout(() => {
-              if (isRecordingRecite && speechRecognition) {
-                try { speechRecognition.start(); } catch (e) {}
-              }
-            }, 120);
-          }
-        };
-
-        speechRecognition.start();
-      } catch (e) {
-        document.getElementById('infoModal').classList.remove('hidden');
-        return;
-      }
-
-      // Rekam audio fisik sebagai fitur pendamping
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeType = MediaRecorder.isTypeSupported('audio/webm')
-            ? 'audio/webm'
-            : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
-
-          mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
-          };
-          mediaRecorder.onstop = () => {
-            if (recordedAudioChunks.length > 0) {
-              const blob = new Blob(recordedAudioChunks, { type: mimeType || 'audio/webm' });
-              recordedChildAudioUrl = URL.createObjectURL(blob);
-              const playChildBtn = document.getElementById('playChildRecordingBtn');
-              if (playChildBtn) playChildBtn.disabled = false;
-            }
-            stream.getTracks().forEach(track => track.stop());
-          };
-          mediaRecorder.start(250);
+      r.onerror = (e) => {
+        lastRecError = e.error;
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+          failRecording('Akses Mikrofon Ditolak', 'Izinkan akses mikrofon di pengaturan browser (ikon gembok di bilah alamat), lalu coba lagi. Jika file dibuka langsung dari penyimpanan (file://), jalankan lewat https atau localhost.');
+        } else if (e.error === 'audio-capture') {
+          failRecording('Mikrofon Tidak Terdeteksi', 'Mikrofon tidak bisa dipakai. Tutup aplikasi lain yang memakai mikrofon, lalu coba lagi.');
+        } else if (e.error === 'network') {
+          failRecording('Perlu Internet', 'Pengenalan suara di Chrome/Edge memakai server Google, jadi perangkat harus terhubung internet.');
+        } else if (e.error === 'language-not-supported') {
+          if (recLang === 'ar-SA') recLang = 'ar';
+          else failRecording('Bahasa Arab Belum Tersedia', 'Perangkat ini belum mendukung pengenalan suara bahasa Arab.');
         }
+      };
+
+      r.onend = () => {
+        if (speechRecognition !== r) return;
+        if (sessionText) {
+          committedText = (committedText + ' ' + sessionText).trim();
+          sessionText = '';
+        }
+        if (isRecordingRecite && mySession === recSession) {
+          if (++recFailCount > 6) {
+            failRecording('Suara Tidak Tertangkap', 'Mikrofon tidak menangkap suara. Dekatkan HP ke mulut dan pastikan internet aktif' + (lastRecError ? ' (kode: ' + lastRecError + ')' : '') + ', lalu coba lagi.');
+          } else {
+            setTimeout(() => startEngine(API, mySession), 150);
+          }
+        } else if (stopWaiter) {
+          const f = stopWaiter;
+          stopWaiter = null;
+          f();
+        }
+      };
+
+      try {
+        r.start();
       } catch (err) {
+        failRecording('Gagal Memulai Rekaman', 'Mikrofon belum bisa dimulai. Muat ulang halaman lalu coba lagi.');
+      }
+    }
+
+    // Rekaman suara anak (pendamping, tidak wajib). Dijalankan SETELAH pengenalan suara agar tidak berebut mikrofon.
+    async function startChildRecorder(mySession) {
+      try {
+        if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) return;
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (mySession !== recSession || !isRecordingRecite) {
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+        micStream = stream;
+        const mime = ['audio/webm', 'audio/mp4'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+        const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        rec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          if (chunks.length) {
+            if (recordedChildAudioUrl) URL.revokeObjectURL(recordedChildAudioUrl);
+            recordedChildAudioUrl = URL.createObjectURL(new Blob(chunks, { type: mime || 'audio/webm' }));
+            const b = document.getElementById('playChildRecordingBtn');
+            if (b) b.disabled = false;
+          }
+        };
+        mediaRecorder = rec;
+        rec.start(250);
+      } catch (e) {
         mediaRecorder = null;
       }
     }
 
-    // Selesai membaca -> Evaluasi seluruh bacaan anak
+    // Selesai membaca: TUNGGU hasil akhir dari mesin pengenal suara, lalu evaluasi
     function stopRecitationRecording() {
+      if (!isRecordingRecite) return;
       isRecordingRecite = false;
+      const stopBtn = document.getElementById('stopReciteBtn');
+      stopBtn.disabled = true;
+      document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan adik...';
+      releaseMic();
 
-      // Amankan teks terakhir dari kotak live transcript sebelum engine dimatikan
-      const liveBoxText = document.getElementById('liveTranscriptText').textContent.trim();
-      const validLiveText = (liveBoxText === '...' || liveBoxText === 'Mendengarkan...' || liveBoxText === 'Menunggu suara adik...') ? '' : liveBoxText;
-      const snapshotTranscript = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim() || validLiveText;
-
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        stopWaiter = null;
+        if (sessionText) {
+          committedText = (committedText + ' ' + sessionText).trim();
+          sessionText = '';
+        }
+        stopBtn.disabled = false;
+        stopBtn.classList.add('hidden');
+        document.getElementById('startReciteBtn').classList.remove('hidden');
+        document.getElementById('micStatusText').textContent = 'Selesai! Lihat hasil warna bacaan di bawah.';
+        if (isReciteTextHidden) toggleReciteTextVisibility();
+        evaluateRecitation(committedText);
+      };
+      const timer = setTimeout(finish, 2500);
+      stopWaiter = finish;
       if (speechRecognition) {
-        try { speechRecognition.stop(); } catch (e) {}
+        try {
+          speechRecognition.stop();
+        } catch (e) {
+          finish();
+        }
+      } else {
+        finish();
       }
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        try { mediaRecorder.stop(); } catch (e) {}
-      }
-
-      document.getElementById('stopReciteBtn').classList.add('hidden');
-      document.getElementById('startReciteBtn').classList.remove('hidden');
-      document.getElementById('micStatusText').textContent = 'Evaluasi selesai! Lihat hasil warna bacaan di bawah.';
-
-      if (isReciteTextHidden) {
-        toggleReciteTextVisibility();
-      }
-
-      setTimeout(() => {
-        const latestCombined = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim() || snapshotTranscript;
-        evaluateRecitation(latestCombined);
-      }, 300);
     }
 
-    // Normalisasi huruf Arab Utsmani -> Ejaan Standar agar cocok 100% dengan output SpeechRecognition
+    // Normalisasi ejaan Utsmani -> ejaan standar (huruf saja)
     function normalizeArabic(str) {
       return str
-        .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') // Hapus semua harakat, tasydid, sukun, alif khanjariyah & tanda waqaf
-        .replace(/﴿[٠-٩0-9]+﴾/g, '') // Hapus nomor ayat
-        .replace(/[إأآٱ]/g, 'ا') // Samakan semua bentuk Alif & Hamzah Wasal
-        .replace(/ى/g, 'ي') // Samakan Alif Maqsurah & Ya
+        .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/﴿[٠-٩0-9]+﴾/g, '')
+        .replace(/[إأآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
         .replace(/ة/g, 'ه')
-        .replace(/ـ/g, '') // Hapus tatweel
-        .replace(/[^\u0621-\u064A\s]/g, '') // Sisakan huruf hijaiyah & spasi
+        .replace(/ـ/g, '')
+        .replace(/[^\u0621-\u064A\s]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
-    // Algoritma Levenshtein Distance untuk mengukur kemiripan makhraj/huruf per kata
-    function levenshteinSimilarity(a, b) {
-      if (!a || !b) return 0;
-      if (a === b) return 1;
-      const matrix = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
-      for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+    // Daftar kata target (+ nomor ayat) untuk satu ayat / satu surat penuh
+    function getTargetWords(target) {
+      const list = reciteScope === 'ayah'
+        ? target.surah.ayahs.filter(a => a.num === target.ayahNumber)
+        : target.surah.ayahs;
+      const words = [];
+      list.forEach(a => {
+        a.ar.split(/\s+/).filter(Boolean).forEach(t => words.push({ t, n: normalizeArabic(t), a: a.num }));
+        if (reciteScope === 'full') words.push({ t: `﴿${a.num}﴾`, n: '', a: a.num, marker: true });
+      });
+      return words;
+    }
 
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          matrix[i][j] = Math.min(
-            matrix[i - 1][j] + 1,
-            matrix[i][j - 1] + 1,
-            matrix[i - 1][j - 1] + cost
+    // Penjajaran huruf-per-huruf (edit distance + backtrace) antara teks target dan ucapan
+    function alignChars(words, spoken) {
+      const T = [];
+      words.forEach((w, wi) => {
+        for (const c of w.n) T.push({ c, wi });
+      });
+      const S = [...spoken.replace(/\s+/g, '')];
+      const n = T.length;
+      const m = S.length;
+      const wordLens = words.map(w => w.n.length);
+      const wordHits = words.map(() => 0);
+      if (!n || !m) return { wordHits, wordLens, extra: 0 };
+
+      const D = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = 1; i <= n; i++) D[i][0] = i;
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          D[i][j] = Math.min(
+            D[i - 1][j] + 1,
+            D[i][j - 1] + 1,
+            D[i - 1][j - 1] + (T[i - 1].c === S[j - 1] ? 0 : 1)
           );
         }
       }
-      const maxLen = Math.max(a.length, b.length);
-      return maxLen === 0 ? 1 : (maxLen - matrix[a.length][b.length]) / maxLen;
+      let j = 0;
+      let best = Infinity;
+      for (let k = 0; k <= m; k++) {
+        if (D[n][k] < best) {
+          best = D[n][k];
+          j = k;
+        }
+      }
+
+      let i = n;
+      let extra = 0;
+      while (i > 0) {
+        const same = j > 0 && T[i - 1].c === S[j - 1];
+        if (j > 0 && D[i][j] === D[i - 1][j - 1] + (same ? 0 : 1)) {
+          if (same) wordHits[T[i - 1].wi]++;
+          i--;
+          j--;
+        } else if (D[i][j] === D[i - 1][j] + 1) {
+          i--;
+        } else {
+          j--;
+          extra++;
+        }
+      }
+      return { wordHits, wordLens, extra };
     }
 
-    // Evaluasi per kata & tampilkan status Hijau / Kuning / Merah
+    function playReciteAyahRef(num, btn) {
+      const s = QURAN_DATA.find(x => x.id === reciteSurahId);
+      const a = s && s.ayahs.find(x => x.num === num);
+      if (a) playAyahMurattal(s.number, a.num, a.ar, btn);
+    }
+
+    // Evaluasi per kata -> Hijau / Kuning / Merah + daftar bagian yang perlu diulang
     function evaluateRecitation(spokenRaw) {
       const target = getCurrentReciteTarget();
-      const rawTargetWords = target.arabicText.split(/\s+/).filter(w => w.length > 0);
-      const spokenNormalized = normalizeArabic(spokenRaw);
-      const spokenWords = spokenNormalized ? spokenNormalized.split(/\s+/) : [];
+      const words = getTargetWords(target);
+      const spoken = normalizeArabic(spokenRaw || '');
+      const { wordHits, wordLens, extra } = alignChars(words, spoken);
 
-      let totalScoreSum = 0;
-      let validWordCount = 0;
-
-      const highlightedHTML = rawTargetWords.map(origWord => {
-        // Lewati simbol nomor ayat ﴿١﴾
-        if (/^﴿.*﴾$/.test(origWord)) {
-          return `<span class="text-amber-600 mx-1 text-2xl">${origWord}</span>`;
-        }
-
-        const normTarget = normalizeArabic(origWord);
-        if (!normTarget) return origWord;
-
-        validWordCount++;
-        let bestSim = 0;
-
-        // Cari kecocokan terbaik di antara kata yang diucapkan anak
-        spokenWords.forEach(sw => {
-          const sim = levenshteinSimilarity(normTarget, sw);
-          if (sim > bestSim) bestSim = sim;
-        });
-
-        totalScoreSum += bestSim;
-
-        if (bestSim >= 0.72) {
-          // HIJAU: Tepat / Makhraj Jelas
-          return `<span class="inline-block bg-emerald-100 text-emerald-900 border-b-4 border-emerald-500 px-2 py-0.5 rounded-xl mx-0.5 my-1">${origWord}</span>`;
-        } else if (bestSim >= 0.42) {
-          // KUNING: Hampir tepat / makhraj kurang jelas
-          return `<span class="inline-block bg-amber-100 text-amber-900 border-b-4 border-amber-400 px-2 py-0.5 rounded-xl mx-0.5 my-1">${origWord}</span>`;
-        } else {
-          // MERAH: Terlewat / kurang tepat
-          return `<span class="inline-block bg-rose-100 text-rose-900 border-b-4 border-rose-500 px-2 py-0.5 rounded-xl mx-0.5 my-1">${origWord}</span>`;
-        }
+      let hits = 0;
+      let len = 0;
+      const problems = [];
+      const ayahStat = {};
+      const html = words.map((w, wi) => {
+        if (w.marker) return `<span class="text-amber-600 mx-1 text-2xl">${w.t}</span>`;
+        if (!w.n) return w.t;
+        const ratio = wordHits[wi] / wordLens[wi];
+        hits += wordHits[wi];
+        len += wordLens[wi];
+        const st = ayahStat[w.a] || (ayahStat[w.a] = { h: 0, l: 0 });
+        st.h += wordHits[wi];
+        st.l += wordLens[wi];
+        if (ratio < 0.8) problems.push(w);
+        const cls = ratio >= 0.8 ? WORD_CLS.g : ratio >= 0.5 ? WORD_CLS.y : WORD_CLS.r;
+        return `<span class="${cls}">${w.t}</span>`;
       }).join(' ');
 
-      document.getElementById('reciteArabicContainer').innerHTML = highlightedHTML;
+      const percentage = spoken && len ? Math.min(100, Math.round(100 * hits / (len + extra))) : 0;
+      if (spoken) document.getElementById('reciteArabicContainer').innerHTML = html;
 
-      const percentage = validWordCount > 0 ? Math.round((totalScoreSum / validWordCount) * 100) : 0;
-
-      // Tampilkan kartu evaluasi Hijau / Kuning / Merah
       const evalCard = document.getElementById('reciteEvaluationCard');
       const emojiEl = document.getElementById('evalBadgeEmoji');
       const titleEl = document.getElementById('evalTitle');
       const subEl = document.getElementById('evalSubtitle');
       const pillEl = document.getElementById('evalScorePill');
-
       evalCard.classList.remove('hidden');
 
-      if (!spokenRaw) {
+      if (!spoken) {
         evalCard.className = 'rounded-3xl p-5 border-2 border-rose-400 bg-rose-50 mt-4 animate-pop';
         emojiEl.textContent = '🎤';
         titleEl.textContent = 'Suara Belum Terdengar';
         titleEl.className = 'font-bold text-lg sm:text-xl text-rose-900';
-        subEl.textContent = 'Mikrofon tidak menangkap suara. Coba dekatkan suara adik dan ulangi ya!';
+        subEl.textContent = 'Mikrofon tidak menangkap suara. Pastikan internet aktif & izin mikrofon diberikan, lalu ulangi.' + (lastRecError ? ' (kode: ' + lastRecError + ')' : '');
         pillEl.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-rose-400 bg-rose-100 text-rose-800';
         pillEl.textContent = 'Skor: 0%';
         playWrongSound();
       } else if (percentage >= 75) {
-        // HIJAU: BAGUS
         evalCard.className = 'rounded-3xl p-5 border-2 border-emerald-400 bg-emerald-50 mt-4 animate-pop';
         emojiEl.textContent = '🌟';
         titleEl.textContent = 'MasyaAllah, Bacaan Bagus!';
         titleEl.className = 'font-bold text-lg sm:text-xl text-emerald-900';
-        subEl.textContent = 'Sebagian besar kata & makhraj sudah terbaca dengan jelas dan tepat!';
+        subEl.textContent = 'Hampir semua kata terdengar tepat. Dengarkan lagi bersama Ayah/Bunda untuk memastikan tajwidnya ya!';
         pillEl.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-emerald-500 bg-emerald-100 text-emerald-800';
         pillEl.textContent = `Bagus: ${percentage}%`;
         playCorrectSound();
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
-        }
+        if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
       } else if (percentage >= 45) {
-        // KUNING: PERLU PERBAIKAN SEDIKIT
         evalCard.className = 'rounded-3xl p-5 border-2 border-amber-400 bg-amber-50 mt-4 animate-pop';
         emojiEl.textContent = '✨';
         titleEl.textContent = 'Bagus, Yuk Perbaiki Bagian Kuning!';
         titleEl.className = 'font-bold text-lg sm:text-xl text-amber-900';
-        subEl.textContent = 'Beberapa kata bertanda kuning/merah perlu diperjelas lagi pelafalannya.';
+        subEl.textContent = 'Beberapa kata (kuning/merah) belum terdengar jelas. Ulangi bagian itu pelan-pelan.';
         pillEl.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-amber-400 bg-amber-100 text-amber-800';
         pillEl.textContent = `Cukup: ${percentage}%`;
         playTone(523.25, 'sine', 0.2);
       } else {
-        // MERAH: BELUM MEMENUHI / PERLU DIULANG
         evalCard.className = 'rounded-3xl p-5 border-2 border-rose-400 bg-rose-50 mt-4 animate-pop';
         emojiEl.textContent = '💪';
         titleEl.textContent = 'Yuk Ulangi Lagi Pelan-Pelan!';
@@ -1968,13 +2047,29 @@
         playWrongSound();
       }
 
-      // Atur tombol putar rekaman anak
-      const playChildBtn = document.getElementById('playChildRecordingBtn');
-      if (recordedChildAudioUrl) {
-        playChildBtn.disabled = false;
+      // Koreksi: kata / ayat mana yang perlu diulang
+      const fix = document.getElementById('reciteFixList');
+      if (!spoken) {
+        fix.classList.add('hidden');
       } else {
-        playChildBtn.disabled = true;
+        fix.classList.remove('hidden');
+        const weak = Object.keys(ayahStat).filter(k => ayahStat[k].h / ayahStat[k].l < 0.8);
+        if (!problems.length) {
+          fix.textContent = '✅ Semua kata terdengar jelas. Pertahankan ya!';
+        } else if (reciteScope === 'full' && weak.length) {
+          fix.innerHTML = '🔁 Ayat yang perlu diulang: ' + weak.map(k =>
+            `<button type="button" onclick="playReciteAyahRef(${k}, this)" class="btn-kid bg-sky-100 border-2 border-sky-300 text-sky-800 font-bold px-3 py-1 rounded-xl mx-0.5">🔊 Ayat ${k}</button>`
+          ).join('');
+        } else {
+          fix.innerHTML = '🔁 Perlu diulang: ' + problems.map(w =>
+            `<span class="arabic-text text-xl font-bold text-rose-700">${w.t}</span>`
+          ).join(' ، ');
+        }
       }
+
+      document.getElementById('approveReciteBtn').textContent =
+        percentage >= 75 ? '⭐ Ambil Bintang (+1)' : '⭐ Disetujui Ayah/Bunda (+1)';
+      document.getElementById('playChildRecordingBtn').disabled = !recordedChildAudioUrl;
     }
 
     function playRecordedChildAudio() {
