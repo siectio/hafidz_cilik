@@ -1499,6 +1499,7 @@
     let lastRecError = '';
     let stopWaiter = null;
     let micStream = null;
+    let latestCapturedText = ''; // cadangan teks real-time agar tidak pernah hilang saat stop
 
     const WORD_CLS = {
       g: 'inline-block bg-emerald-100 text-emerald-900 border-b-4 border-emerald-500 px-2 py-0.5 rounded-xl mx-0.5 my-1',
@@ -1514,6 +1515,7 @@
 
     function showLiveTranscript() {
       const t = (committedText + ' ' + sessionText).trim();
+      if (t) latestCapturedText = t;
       document.getElementById('liveTranscriptText').textContent = t || 'Menunggu suara adik...';
     }
 
@@ -1675,6 +1677,7 @@
       starClaimedForCurrent = false;
       committedText = '';
       sessionText = '';
+      latestCapturedText = '';
       document.getElementById('reciteEvaluationCard').classList.add('hidden');
       document.getElementById('reciteFixList').classList.add('hidden');
       document.getElementById('liveTranscriptBox').classList.add('hidden');
@@ -1739,6 +1742,7 @@
       const mySession = ++recSession;
       committedText = '';
       sessionText = '';
+      latestCapturedText = '';
       recFailCount = 0;
       recLang = 'ar-SA';
       lastRecError = '';
@@ -1755,7 +1759,13 @@
       document.getElementById('micStatusText').innerHTML = '<span class="text-rose-600">🔴 Sedang mendengarkan bacaan adik...</span> Bacakan sampai selesai lalu tekan tombol merah!';
 
       startEngine(API, mySession);
-      startChildRecorder(mySession);
+
+      // Di perangkat mobile (Android/iOS), getUserMedia merebut mikrofon dari SpeechRecognition.
+      // Jadi perekam audio tambahan hanya diaktifkan di desktop agar koreksi suara di HP berjalan 100%.
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (!isMobileDevice) {
+        startChildRecorder(mySession);
+      }
     }
 
     function startEngine(API, mySession) {
@@ -1768,11 +1778,13 @@
       sessionText = '';
 
       r.onresult = (e) => {
-        // Susun ulang dari SEMUA hasil sesi ini (bukan ditambah) -> tidak ada kata ganda
         let t = '';
         for (let i = 0; i < e.results.length; i++) t += ' ' + e.results[i][0].transcript;
         sessionText = t.trim();
-        if (sessionText) recFailCount = 0;
+        if (sessionText) {
+          recFailCount = 0;
+          latestCapturedText = (committedText + ' ' + sessionText).trim();
+        }
         showLiveTranscript();
       };
 
@@ -1857,6 +1869,9 @@
       document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan adik...';
       releaseMic();
 
+      // Kunci teks yang sudah tertangkap sebelum mesin berhenti
+      const snapshotBeforeStop = (committedText + ' ' + sessionText).trim() || latestCapturedText;
+
       let done = false;
       const finish = () => {
         if (done) return;
@@ -1867,14 +1882,16 @@
           committedText = (committedText + ' ' + sessionText).trim();
           sessionText = '';
         }
+        const finalSpoken = committedText || latestCapturedText || snapshotBeforeStop;
+
         stopBtn.disabled = false;
         stopBtn.classList.add('hidden');
         document.getElementById('startReciteBtn').classList.remove('hidden');
         document.getElementById('micStatusText').textContent = 'Selesai! Lihat hasil warna bacaan di bawah.';
         if (isReciteTextHidden) toggleReciteTextVisibility();
-        evaluateRecitation(committedText);
+        evaluateRecitation(finalSpoken);
       };
-      const timer = setTimeout(finish, 2500);
+      const timer = setTimeout(finish, 1800);
       stopWaiter = finish;
       if (speechRecognition) {
         try {
@@ -2013,7 +2030,7 @@
         emojiEl.textContent = '🎤';
         titleEl.textContent = 'Suara Belum Terdengar';
         titleEl.className = 'font-bold text-lg sm:text-xl text-rose-900';
-        subEl.textContent = 'Mikrofon tidak menangkap suara. Pastikan internet aktif & izin mikrofon diberikan, lalu ulangi.' + (lastRecError ? ' (kode: ' + lastRecError + ')' : '');
+        subEl.textContent = 'Pengenal suara Arab belum menangkap kata. Pastikan pakai Google Chrome, internet aktif, dan mikrofon tidak dipakai aplikasi lain.' + (lastRecError ? ' (kode: ' + lastRecError + ')' : '');
         pillEl.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-rose-400 bg-rose-100 text-rose-800';
         pillEl.textContent = 'Skor: 0%';
         playWrongSound();
@@ -2069,7 +2086,11 @@
 
       document.getElementById('approveReciteBtn').textContent =
         percentage >= 75 ? '⭐ Ambil Bintang (+1)' : '⭐ Disetujui Ayah/Bunda (+1)';
-      document.getElementById('playChildRecordingBtn').disabled = !recordedChildAudioUrl;
+      const playChildBtn = document.getElementById('playChildRecordingBtn');
+      playChildBtn.disabled = !recordedChildAudioUrl;
+      playChildBtn.innerHTML = recordedChildAudioUrl
+        ? '<span>🎧</span><span>Dengar Rekaman Suara Adik</span>'
+        : '<span>🎧</span><span>Rekaman Audio (Khusus Desktop)</span>';
     }
 
     function playRecordedChildAudio() {
