@@ -1692,31 +1692,14 @@
         return;
       }
 
-      // Coba rekam audio fisik anak agar bisa diputar ulang dibandingkan dengan Syekh Mishary
+      // Reset file rekaman suara anak sebelumnya
       recordedAudioChunks = [];
       if (recordedChildAudioUrl) {
         URL.revokeObjectURL(recordedChildAudioUrl);
         recordedChildAudioUrl = null;
       }
 
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = (e) => {
-            if (e.data.size > 0) recordedAudioChunks.push(e.data);
-          };
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(recordedAudioChunks, { type: 'audio/webm' });
-            recordedChildAudioUrl = URL.createObjectURL(blob);
-            stream.getTracks().forEach(track => track.stop());
-          };
-          mediaRecorder.start();
-        }
-      } catch (err) {
-        // Tetap lanjutkan dengan SpeechRecognition jika MediaRecorder dibatasi
-      }
-
+      // Jalankan SpeechRecognition terlebih dahulu agar tidak bentrok hak akses mic di Android/iOS
       try {
         speechRecognition = new SpeechRecognitionAPI();
         speechRecognition.lang = 'ar-SA';
@@ -1748,12 +1731,15 @@
         };
 
         speechRecognition.onerror = (event) => {
-          if (event.error === 'not-allowed') {
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
             stopRecitationCleanup();
             resetRecitationState();
             document.getElementById('infoModalTitle').textContent = 'Akses Mikrofon Ditolak';
             document.getElementById('infoModalText').textContent = 'Silakan izinkan akses mikrofon di pengaturan browser (ikon gembok di bilah alamat) agar aplikasi bisa mendengar bacaan adik.';
             document.getElementById('infoModal').classList.remove('hidden');
+          } else if (event.error === 'no-speech' && isRecordingRecite) {
+            // Biarkan tetap menyala menunggu suara anak
+            document.getElementById('liveTranscriptText').textContent = 'Menunggu suara adik...';
           }
         };
 
@@ -1767,6 +1753,35 @@
         speechRecognition.start();
       } catch (e) {
         document.getElementById('infoModal').classList.remove('hidden');
+        return;
+      }
+
+      // Rekam audio fisik sebagai fitur pendamping (dengan deteksi mimeType otomatis untuk Chrome & Safari)
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeType = MediaRecorder.isTypeSupported('audio/webm')
+            ? 'audio/webm'
+            : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+
+          mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recordedAudioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            if (recordedAudioChunks.length > 0) {
+              const blob = new Blob(recordedAudioChunks, { type: mimeType || 'audio/webm' });
+              recordedChildAudioUrl = URL.createObjectURL(blob);
+              const playChildBtn = document.getElementById('playChildRecordingBtn');
+              if (playChildBtn) playChildBtn.disabled = false;
+            }
+            stream.getTracks().forEach(track => track.stop());
+          };
+          mediaRecorder.start(250); // Simpan potongan audio tiap 250ms agar tidak hilang saat dihentikan
+        }
+      } catch (err) {
+        // Jika perangkat membatasi dual-mic (Android tertentu), SpeechRecognition tetap berjalan normal
+        mediaRecorder = null;
       }
     }
 
@@ -1789,8 +1804,11 @@
         toggleReciteTextVisibility();
       }
 
-      const spokenFull = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
-      evaluateRecitation(spokenFull);
+      // Beri jeda singkat 250ms agar transkrip terakhir & blob audio selesai diproses
+      setTimeout(() => {
+        const spokenFull = (finalTranscriptArabic + ' ' + interimTranscriptArabic).trim();
+        evaluateRecitation(spokenFull);
+      }, 250);
     }
 
     // Normalisasi huruf Arab (menghapus harakat, tanda waqaf, dan menyamakan variasi hamzah/alif)
