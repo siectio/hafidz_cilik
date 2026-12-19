@@ -153,6 +153,15 @@
   <!-- =================================================================== -->
   <main class="w-full max-w-3xl flex-1 flex flex-col justify-center">
 
+    <!-- Peringatan Otomatis bila Dibuka dari In-App Browser (WA/IG/TikTok/FB/Telegram) -->
+    <div id="inAppWarningBanner" class="hidden mb-4 bg-amber-100 border-2 border-amber-400 text-amber-950 rounded-2xl p-3 text-xs sm:text-sm font-medium flex items-start gap-2.5 shadow-sm">
+      <span class="text-xl shrink-0">⚠️</span>
+      <div>
+        <strong class="font-bold">Sepertinya halaman ini dibuka di dalam aplikasi (WhatsApp/Instagram/TikTok/FB).</strong>
+        Agar mikrofon &amp; Tajwid AI berjalan normal, ketuk menu titik tiga (⋮) lalu pilih <strong>Buka di Chrome / Safari</strong>.
+      </div>
+    </div>
+
     <!-- =================================================================== -->
     <!-- LAYAR 1: MENU UTAMA -->
     <!-- =================================================================== -->
@@ -346,7 +355,7 @@
       <!-- Bar Progres Unduhan Model Tajwid v2 -->
       <div id="tajDownloadBarBox" class="hidden mb-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
         <div class="flex items-center justify-between text-xs font-bold text-sky-800 mb-1.5">
-          <span id="tajDownloadLabel">⏳ Mengunduh model Tajwid v2 (23 MB)...</span>
+          <span id="tajDownloadLabel">⏳ Mengunduh model Tajwid v2 (~25,9 MB)...</span>
           <span id="tajDownloadPct">0%</span>
         </div>
         <div class="w-full h-2.5 bg-sky-200 rounded-full overflow-hidden">
@@ -376,6 +385,10 @@
                 ⚡ Ringan (Web Speech)
               </button>
             </div>
+            <p class="mt-2 pt-2 border-t border-slate-100 text-[11px] leading-snug text-slate-600">
+              <strong class="text-emerald-700">Tajwid AI</strong> memproses lokal di HP (<em>offline</em> setelah unduh ~25,9 MB) &amp; bisa cek <em>mad/ghunnah/makhraj</em>.
+              <strong class="text-amber-700">Web Speech</strong> ringan &amp; cocok untuk HP RAM 2–3 GB, tetapi butuh internet, tidak tersedia di Firefox, dan hanya mencocokkan teks kata tanpa panjang tajwid.
+            </p>
           </div>
 
           <!-- Tingkat Ketelitian -->
@@ -389,6 +402,9 @@
                 🎯 Setoran Ketat
               </button>
             </div>
+            <p class="mt-2 pt-2 border-t border-slate-100 text-[11px] leading-snug text-slate-600">
+              <strong>Ramah Anak</strong> memberi toleransi lebih longgar bagi pemula. <strong>Setoran Ketat</strong> menahan skor tinggi jika masih ada <em>harakat</em>, <em>makhraj</em>, atau <em>Madd Thabi'i</em> yang salah.
+            </p>
           </div>
         </div>
 
@@ -481,7 +497,7 @@
           <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
             <div id="liveVolumeBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-75 rounded-full" style="width: 4%;"></div>
           </div>
-          <p id="longRecHint" class="text-[11px] text-slate-500 mt-1 text-center">Untuk surat panjang (>27 detik), audio otomatis dipotong di jeda napas agar aman di memori HP.</p>
+          <p id="longRecHint" class="text-[11px] text-slate-500 mt-1 text-center">Untuk surat panjang (&gt;27 detik), audio otomatis dipotong di jeda napas agar aman di memori HP.</p>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 w-full">
@@ -650,8 +666,9 @@
 
   </main>
 
-  <footer class="mt-4 text-center text-xs text-slate-500 font-medium">
-    Hafidz Cilik v4 • Evaluasi Tajwid Lokal (`HisnLabs/tajweed-v2` Apache-2.0, audio tidak dikirim ke server) ❤️
+  <footer class="mt-4 text-center text-xs text-slate-500 font-medium space-y-1">
+    <p>Hafidz Cilik v4 • Evaluasi Tajwid Lokal (HisnLabs/tajweed-v2 &amp; model-int8-matmul.onnx, Apache-2.0 — audio tidak dikirim ke server) ❤️</p>
+    <p class="text-[11px] text-slate-400">Jika dibuka dari WhatsApp/Instagram, ketuk menu titik tiga lalu pilih <strong>Buka di Chrome / Safari</strong>.</p>
   </footer>
 
   <!-- =================================================================== -->
@@ -696,7 +713,10 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-sky-300 text-center animate-pop">
       <div class="text-5xl mb-2">🤖</div>
       <h3 class="text-xl font-bold text-slate-800 mb-1">Model Tajwid AI Belum Siap</h3>
-      <p id="modelChoiceText" class="text-sm text-slate-600 mb-5">Agar penilaian makhraj & tajwid akurat, kita perlu memuat model lokal (23 MB) sekali saja. Mau tunggu model siap atau pakai Mode Ringan?</p>
+      <p id="modelChoiceText" class="text-sm text-slate-600 mb-3">Agar penilaian makhraj & tajwid akurat, kita perlu memuat model lokal (~25,9 MB) sekali saja. Mau tunggu model siap atau pakai Mode Ringan?</p>
+      <p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-4 text-left leading-snug">
+        💡 <strong>Beda singkat:</strong> <em>Tajwid AI</em> cek <em>mad/ghunnah/makhraj</em> lokal di HP (offline setelah unduh ~25,9 MB), sedangkan <em>Web Speech</em> lebih ringan &amp; online tapi hanya mencocokkan teks kata tanpa panjang tajwid.
+      </p>
       <div class="flex flex-col gap-2.5">
         <button onclick="chooseWaitForTajweed()" class="btn-kid w-full bg-emerald-500 hover:bg-emerald-600 border-2 border-emerald-700 text-white font-bold py-3 rounded-2xl">
           📥 Muat & Tunggu AI Tajwid Siap
@@ -736,6 +756,14 @@
   </div>
 
   <script>
+    // Deteksi browser di dalam aplikasi (WhatsApp/Instagram/TikTok/Telegram/FB/Line)
+    (function detectInAppBrowser() {
+      var ua = navigator.userAgent || '';
+      var isInApp = /FBAN|FBAV|Instagram|Line\/|TikTok|BytedanceWebview|musical_ly|Telegram|WhatsApp|WebView|; wv\)/i.test(ua);
+      var banner = document.getElementById('inAppWarningBanner');
+      if (isInApp && banner) banner.classList.remove('hidden');
+    })();
+
     // =========================================================================
     // 1. DATABASE LENGKAP JUZ 30 (37 SURAT: AN-NAS s.d. AN-NABA')
     // =========================================================================
@@ -994,7 +1022,7 @@
     // 2. SISTEM AUDIO MURATTAL & EFEK SUARA (SHARED AudioContext AMAN UNTUK iOS)
     // =========================================================================
     let soundEnabled = true;
-    let sharedAudioCtx = null; // Di-unlock saat gestur klik agar iOS Safari lancar decodeAudioData
+    let sharedAudioCtx = null;
     let currentMurattalAudio = null;
     let activeAudioBtn = null;
 
@@ -1401,13 +1429,16 @@
 
     // =========================================================================
     // 5. KONFIGURASI MODEL TAJWID v2 (DIPIN REVISI, MAIN THREAD TANPA WORKER)
+    // Menggunakan varian MatMul-only int8 (Conv tetap FP32) agar bebas error
+    // ConvInteger(10) pada backend WASM onnxruntime-web.
     // =========================================================================
     const TAJ_REV = 'b3b0503d32b4d9a8a0447880b4564fd3e9d69c15';
-    const TAJ_MODEL_URL = `https://huggingface.co/HisnLabs/tajweed-v2/resolve/${TAJ_REV}/onnx/model-int8.onnx`;
+    const TAJ_MODEL_URL = 'https://huggingface.co/quran-program/practice-listener-models/resolve/main/tajweed-v2/model-int8-matmul.onnx';
     const TAJ_CONFIG_URL = `https://huggingface.co/HisnLabs/tajweed-v2/resolve/${TAJ_REV}/config.json`;
-    const TAJ_EXPECTED_BYTES = 23173931;
-    const TAJ_EXPECTED_SHA256 = '79cca1a2fc7ef81e325a3071a5f26cfec69203ef2c63177549065cdc1022c373';
-    const TAJ_CACHE_NAME = `hafidz-tajweed-v2-${TAJ_REV.slice(0, 8)}`;
+    const TAJ_EXPECTED_BYTES = 25902589;
+    const TAJ_EXPECTED_SHA256 = '7e87e867afff6561a4238df33b84ddc9a685c6265eb5e6294693ed97c20be459';
+    const TAJ_CACHE_NAME = `hafidz-tajweed-v2-matmul-${TAJ_REV.slice(0, 8)}`;
+    const OLD_TAJ_CACHE_NAME = `hafidz-tajweed-v2-${TAJ_REV.slice(0, 8)}`;
     const TAJ_CONFIG_KEY = `hafidzTajConfig_${TAJ_REV.slice(0, 8)}`;
     const ORT_WASM_PATHS = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
 
@@ -1467,7 +1498,7 @@
         const hex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
         return hex === TAJ_EXPECTED_SHA256;
       } catch (e) {
-        return true; // Abaikan jika browser menolak subtle crypto
+        return true;
       }
     }
 
@@ -1475,6 +1506,15 @@
     async function ensureTajweedLoaded(showBox = false) {
       if (tajState === 'ready' && tajSession && tajConfig) return true;
       if (tajLoadPromise) return tajLoadPromise;
+
+      // Cegah unduh sia-sia ~25,9 MB pada browser lama (mis. iOS 14 ke bawah) yang belum mendukung BigInt64Array / WASM
+      if (typeof BigInt64Array === 'undefined' || typeof WebAssembly === 'undefined') {
+        tajState = 'error';
+        tajLastError = 'Browser ini (mis. iOS 14 ke bawah) belum mendukung BigInt64Array / WebAssembly untuk Tajwid AI. Silakan pakai Mode Ringan (Web Speech).';
+        updateTajStatusUI('⚠️ Browser Lama (Pakai Web Speech)', 'amber');
+        return false;
+      }
+
       if (typeof ort === 'undefined') {
         tajState = 'error';
         tajLastError = 'Library ONNX Runtime gagal dimuat dari CDN. Periksa internet.';
@@ -1493,12 +1533,10 @@
 
       tajLoadPromise = (async () => {
         try {
-          // 1. Konfigurasi ONNX single-thread tanpa COOP/COEP
           ort.env.wasm.wasmPaths = ORT_WASM_PATHS;
           ort.env.wasm.numThreads = 1;
           ort.env.wasm.proxy = false;
 
-          // 2. Muat config.json (cache di localStorage)
           let cfg = null;
           try {
             const rawCfg = localStorage.getItem(TAJ_CONFIG_KEY);
@@ -1513,10 +1551,10 @@
           }
           tajConfig = cfg;
 
-          // 3. Cek Cache Storage (hanya aktif di HTTPS atau localhost)
           let modelBytes = null;
           const canUseCache = ('caches' in window) && window.isSecureContext;
           if (canUseCache) {
+            try { await caches.delete(OLD_TAJ_CACHE_NAME); } catch (e) {}
             try {
               const cache = await caches.open(TAJ_CACHE_NAME);
               const hit = await cache.match(TAJ_MODEL_URL);
@@ -1529,7 +1567,6 @@
             } catch (e) {}
           }
 
-          // 4. Unduh model dengan indikator progres MB jika belum di cache
           if (!modelBytes) {
             if (box) box.classList.remove('hidden');
             modelBytes = await fetchWithProgress(TAJ_MODEL_URL, (rec, tot) => {
@@ -1542,7 +1579,6 @@
               updateTajStatusUI(`⏳ Unduh AI: ${pct}%`, 'sky');
             });
 
-            // Verifikasi integritas SHA-256 pada konteks aman
             const okHash = await verifySha256IfAvailable(modelBytes);
             if (!okHash) throw new Error('File model tidak cocok (SHA-256 berbeda). Coba unduh ulang.');
 
@@ -1554,7 +1590,6 @@
             }
           }
 
-          // 5. Kompilasi sesi ONNX (jeda 1 frame agar teks status sempat tampil)
           if (lbl) lbl.textContent = '⚙️ Menginisialisasi mesin AI di memori HP...';
           if (pctEl) pctEl.textContent = '100%';
           if (fill) fill.style.width = '100%';
@@ -1593,13 +1628,11 @@
     const N_MELS = 80;
     const MAX_FRAMES = 3000;  // batas maksimum model (30 detik)
 
-    // Precompute jendela Hann periodik Whisper (N = 400)
     const HANN_400 = new Float32Array(N_FFT);
     for (let n = 0; n < N_FFT; n++) {
       HANN_400[n] = 0.5 * (1.0 - Math.cos((2.0 * Math.PI * n) / N_FFT));
     }
 
-    // Precompute Slaney Mel Filterbank (80 bin, identik dengan OpenAI Whisper)
     function hzToMelSlaney(f) {
       const fSp = 200.0 / 3.0;
       return f < 1000.0 ? f / fSp : 15.0 + Math.log(f / 1000.0) / (Math.log(6.4) / 27.0);
@@ -1615,11 +1648,11 @@
       for (let i = 0; i < N_MELS + 2; i++) {
         pts[i] = melToHzSlaney(minMel + ((maxMel - minMel) * i) / (N_MELS + 1));
       }
-      const nBins = (N_FFT >> 1) + 1; // 201 bin (0..8000 Hz, jarak eksak 40 Hz)
+      const nBins = (N_FFT >> 1) + 1;
       const filters = [];
       for (let m = 0; m < N_MELS; m++) {
         const fLeft = pts[m], fMid = pts[m + 1], fRight = pts[m + 2];
-        const enorm = 2.0 / (fRight - fLeft); // normalisasi Slaney
+        const enorm = 2.0 / (fRight - fLeft);
         let start = -1;
         const vals = [];
         for (let k = 0; k < nBins; k++) {
@@ -1639,7 +1672,6 @@
       return filters;
     })();
 
-    // Precompute tabel twiddle untuk FFT 400-titik eksak (Cooley-Tukey 400 = 16 × 25, 25 = 5 × 5)
     const BITREV16 = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15];
     const W16_RE = new Float32Array(8), W16_IM = new Float32Array(8);
     for (let k = 0; k < 8; k++) { const a = (-2 * Math.PI * k) / 16; W16_RE[k] = Math.cos(a); W16_IM[k] = Math.sin(a); }
@@ -1668,16 +1700,13 @@
       }
     }
 
-    // Buffer kerja tetap (mencegah alokasi memori / GC di dalam loop frame)
     const _fft16Re = new Float32Array(16), _fft16Im = new Float32Array(16);
     const _gRe = new Float32Array(400), _gIm = new Float32Array(400);
     const _hRe = new Float32Array(25), _hIm = new Float32Array(25);
     const _frameWin = new Float32Array(400);
     const _power201 = new Float32Array(201);
 
-    // Menghitung spektrum daya |FFT_400(x)|^2 eksak (~30x lebih cepat dari DFT mentah, tanpa geseran bin!)
     function computeFFT400Power(frame400, outPower201) {
-      // Langkah 1: 25 buah FFT 16-titik + perkalian twiddle W400
       for (let n2 = 0; n2 < 25; n2++) {
         for (let i = 0; i < 16; i++) {
           _fft16Re[i] = frame400[25 * BITREV16[i] + n2];
@@ -1708,7 +1737,6 @@
         }
       }
 
-      // Langkah 2: 16 buah DFT 25-titik (dipecah 5 × 5), hanya hitung k = 0..200
       for (let k1 = 0; k1 < 16; k1++) {
         for (let m2 = 0; m2 < 5; m2++) {
           for (let q1 = 0; q1 < 5; q1++) {
@@ -1744,7 +1772,6 @@
       }
     }
 
-    // Decode Blob ke Float32Array 16 kHz mono + trim hening tepi (VAD ringan) + pad 0.4s hening
     async function decodeAudio16kRaw(blob) {
       const ac = getSharedAudioContext();
       if (!ac) throw new Error('AudioContext tidak didukung di browser ini.');
@@ -1760,7 +1787,7 @@
     }
 
     function trimLeadingTrailingSilence(pcm, keepMarginSec = 0.12) {
-      const win = 320; // 20 ms
+      const win = 320;
       const numWins = Math.floor(pcm.length / win);
       if (numWins < 4) return pcm;
       let peakRms = 0;
@@ -1773,7 +1800,7 @@
         rmsArr[i] = r;
         if (r > peakRms) peakRms = r;
       }
-      if (peakRms < 0.004) return new Float32Array(0); // Hening total / mikrofon mati
+      if (peakRms < 0.004) return new Float32Array(0);
       const thr = Math.max(0.004, peakRms * 0.05);
       let first = 0, last = numWins - 1;
       while (first < numWins && rmsArr[first] < thr) first++;
@@ -1790,7 +1817,6 @@
       return out;
     }
 
-    // Potong audio surat panjang (>27 detik) pada lembah energi terendah agar tak memotong kata
     function splitPcmIntoChunks(trimmedPcm, maxChunkSec = 27.0) {
       const maxLen = Math.floor(maxChunkSec * SAMPLE_RATE);
       if (trimmedPcm.length <= maxLen) return [trimmedPcm];
@@ -1801,10 +1827,9 @@
           chunks.push(trimmedPcm.slice(cursor));
           break;
         }
-        // Cari jeda paling sepi antara detik ke-17 hingga ke-27 dari cursor
         const searchStart = cursor + Math.floor(17 * SAMPLE_RATE);
         const searchEnd = cursor + maxLen - Math.floor(0.2 * SAMPLE_RATE);
-        const step = 1600; // jendela 100 ms
+        const step = 1600;
         let bestPos = cursor + maxLen;
         let bestE = Infinity;
         for (let p = searchStart; p < searchEnd; p += step) {
@@ -1820,15 +1845,14 @@
       return chunks;
     }
 
-    // Menghitung Whisper 80-bin log-mel dari PCM 16kHz (sudah di-pad 0.4s hening di kedua ujung)
     function computeWhisperLogMel(paddedPcm) {
       const len = paddedPcm.length;
       let nFrames = Math.floor(len / HOP_LENGTH);
       if (nFrames > MAX_FRAMES) nFrames = MAX_FRAMES;
-      if (nFrames % 2 === 1) nFrames--; // Tajwid v2 mewajibkan frames genap
+      if (nFrames % 2 === 1) nFrames--;
       if (nFrames < 2) nFrames = 2;
 
-      const half = N_FFT >> 1; // 200 (reflect padding ala Whisper STFT)
+      const half = N_FFT >> 1;
       const mel = new Float32Array(N_MELS * nFrames);
       let maxVal = -Infinity;
 
@@ -1856,7 +1880,7 @@
         }
       }
 
-      const floorVal = maxVal - 8.0; // Clamp dinamis identik dengan OpenAI Whisper
+      const floorVal = maxVal - 8.0;
       for (let i = 0; i < mel.length; i++) {
         const v = mel[i] < floorVal ? floorVal : mel[i];
         mel[i] = (v + 4.0) / 4.0;
@@ -1864,19 +1888,22 @@
       return { mel, nFrames };
     }
 
-    // Menjalankan inferensi CTC `HisnLabs/tajweed-v2` di main thread
+    // Menjalankan inferensi CTC `HisnLabs/tajweed-v2` tanpa literal 0n agar aman di iOS lama
     async function runTajweedInferenceOnChunk(paddedPcm) {
+      if (typeof BigInt64Array === 'undefined') {
+        throw new Error('Browser ini belum mendukung BigInt64Array (diperlukan iOS 15+ / Chrome modern). Gunakan Mode Ringan (Web Speech).');
+      }
       const { mel, nFrames } = computeWhisperLogMel(paddedPcm);
       const melTensor = new ort.Tensor('float32', mel, [1, N_MELS, nFrames]);
-      const riwayaTensor = new ort.Tensor('int64', BigInt64Array.from([0n]), [1]);
+      const riwayaArr = new BigInt64Array(1); // otomatis bernilai 0 (Hafs) tanpa literal 0n
+      const riwayaTensor = new ort.Tensor('int64', riwayaArr, [1]);
       const out = await tajSession.run({ mel: melTensor, riwaya: riwayaTensor });
       const logprobs = out.logprobs || out[Object.keys(out)[0]];
       const data = logprobs.data;
-      const dims = logprobs.dims; // [1, frames/2, 43]
+      const dims = logprobs.dims;
       const T = dims[1], V = dims[2];
       const phonemes = tajConfig.phonemes;
 
-      // CTC greedy collapse (0 = blank, k = phonemes[k-1])
       let prev = -1;
       let decoded = '';
       let confSum = 0;
@@ -1905,7 +1932,7 @@
     }
 
     // =========================================================================
-    // 7. PHONETIZER HAFS 'AN 'ASIM BERBATAS KATA BERSIH (PENGGANTI TAJ_REF RUSAK)
+    // 7. PHONETIZER HAFS 'AN 'ASIM BERBATAS KATA BERSIH
     // =========================================================================
     const QALQALAH_SET = new Set(['ق', 'ط', 'ب', 'ج', 'د']);
     const SOLAR_SET = new Set(['ت', 'ث', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ل', 'ن']);
@@ -1948,7 +1975,6 @@
       return !HARAKAT_SET.has(ch) && !TAJ_MADD.has(ch) && ch !== 'ڇ' && ch !== 'ں' && ch !== '۾' && ch !== '۪' && ch !== 'ٲ' && ch !== 'ۜ' && ch !== 'ؙ' && ch !== 'ـ' && ch.length === 1;
     }
 
-    // Normalisasi Utsmani untuk pencocokan teks biasa (Web Speech & pencarian Bismillah)
     function normalizeArabic(str) {
       return str
         .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
@@ -1964,22 +1990,18 @@
         .trim();
     }
 
-    // Parsing satu kata Arab Utsmani menjadi array slot huruf: { base, v, shaddah, sukoon, tanwin, dagger, maddSign, silent }
     function parseArabicWord(rawWord) {
-      // Buang tanda waqf & dekorasi Utsmani, pertahankan huruf + harakat + maddah + sukun + alif khanjariyah
       let s = rawWord
         .replace(/[\u06D6-\u06DC\u06DE\u06E9\u06ED\u0640\u06DF\u06E0\u06E2\u06E3\u06EA-\u06EC]/g, '')
         .replace(/ـ/g, '');
-      // Normalisasi tanda sukun Utsmani (U+06E1) dan harakat khusus tanwin/silah Utsmani
-      s = s.replace(/\u06E1/g, '\u0652')   // kepala kha sukun -> sukun standar
-           .replace(/\u06E7/g, 'ي')        // ya kecil
-           .replace(/\u06E5/g, 'و')        // waw kecil (e.g., هٗ -> هُۥ)
-           .replace(/\u06E6/g, 'ي')        // ya kecil (madd silah)
-           .replace(/\u0657/g, 'ُ\u06E5')  // dammah terbalik (silah qasirah) -> u + waw kecil
-           .replace(/\u0656/g, 'ِ\u06E6')  // kasrah bawah
+      s = s.replace(/\u06E1/g, '\u0652')
+           .replace(/\u06E7/g, 'ي')
+           .replace(/\u06E5/g, 'و')
+           .replace(/\u06E6/g, 'ي')
+           .replace(/\u0657/g, 'ُ\u06E5')
+           .replace(/\u0656/g, 'ِ\u06E6')
            .replace(/[\u08F0-\u08FF]/g, '');
 
-      // Normalisasi varian tanwin idgham/ikhfa Utsmani -> standar tanwin agar mudah dideteksi
       const letters = [];
       for (let i = 0; i < s.length; i++) {
         const ch = s[i];
@@ -2003,7 +2025,6 @@
           else if (ch === '\u0654') { prev.hamzaAbove = true; }
           else if (ch === '\u06E8') prev.smallNun = true;
         } else {
-          // Huruf dasar
           if (/[\u0621-\u064A\u0671]/.test(ch)) {
             letters.push({ base: ch, v: '', shaddah: false, sukoon: false, tanwin: '', dagger: '', maddSign: false, silent: false });
           }
@@ -2012,10 +2033,7 @@
       return letters;
     }
 
-    // Mengubah daftar kata Arab Utsmani (1 ayat atau 1 surat) ke fonetik Tajwid v2 dengan pemetaan indeks kata yang BERSIH
     function phonetizeWordList(wordEntries) {
-      // wordEntries: [{ t, a }]  (t = teks Arab Utsmani, a = nomor ayat)
-      // Kita parse per kata dulu, pertahankan tanda isAyahEnd agar aturan waqf akhir ayat tepat.
       const parsed = wordEntries.map((we, idx) => ({
         t: we.t,
         n: normalizeArabic(we.t),
@@ -2025,14 +2043,12 @@
         letters: parseArabicWord(we.t)
       }));
 
-      // Helper: cari huruf pertama berbunyi pada kata berikutnya (melewati hamzatul wasl & alif lam diam)
       function getNextSpokenLetterInfo(wIdx, lIdx) {
         let w = wIdx, l = lIdx + 1;
         while (w < parsed.length) {
           const lets = parsed[w].letters;
           while (l < lets.length) {
             const cur = lets[l];
-            // Lewati hamzatul wasl saat wasl di tengah bacaan
             if (l === 0 && (cur.base === 'ٱ' || (cur.base === 'ا' && !cur.v && !cur.tanwin && !cur.maddSign && lets.length > 1 && (lets[1].base === 'ل' || lets[1].sukoon)))) {
               l++; continue;
             }
@@ -2048,11 +2064,9 @@
         return null;
       }
 
-      // Stream output per karakter dengan indeks kata pemiliknya
-      const out = []; // { c, w }
+      const out = [];
       const push = (str, w) => { for (const ch of str) out.push({ c: ch, w }); };
 
-      // Helper aturan Nun Sakinah / Tanwin saat bertemu huruf berikutnya
       function emitNunSakinah(nextInfo, w) {
         if (!nextInfo) { push('ن', w); return false; }
         const nc = nextInfo.c;
@@ -2064,19 +2078,13 @@
         push('ںںں', w); return false;
       }
 
-      // Konversi kata per kata dengan konteks lintas batas kata yang akurat
-      const pendingDoubles = {}; // key: `${w}:${l}` -> 'double_bila' | 'double_ghunnah' | 'double_wy'
+      const pendingDoubles = {};
       for (let wi = 0; wi < parsed.length; wi++) {
         const pw = parsed[wi];
         const lets = pw.letters;
-        const isLastWord = pw.isLast;
-        // Untuk mode satu surat penuh, hanya anggap akhir kata terakhir ayat sebagai waqf jika memang akhir surat atau akhir ayat
-        const applyWaqf = isLastWord;
-
-        // Penanganan khusus kata pendek umum di Juz 30 yang penulisan Utsmaninya unik
+        const applyWaqf = pw.isLast;
         const normW = pw.n;
 
-        // Deteksi apakah kata ini dimulai dengan hamzatul wasl (di Utsmani sering ditulis `ا` polos di awal ayat atau `ٱ`)
         for (let li = 0; li < lets.length; li++) {
           const cur = lets[li];
           const prev = li > 0 ? lets[li - 1] : null;
@@ -2085,31 +2093,24 @@
           const isAtWaqf = applyWaqf && isLastLetter;
           let base = cur.base;
 
-          // Kasus khusus `ا` diam di akhir fi'il jamak (وَاْ) atau `اَنَا۠`
           if (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign) {
             if (li === lets.length - 1 && prev && (prev.base === 'و' || prev.base === 'ن') && (normW === 'انا' || prev.sukoon || (!prev.v && !prev.tanwin))) {
-              continue; // Alif ziadah diam
+              continue;
             }
           }
 
-          // Penanganan Hamzatul Wasl & Alif Lam (`ال`)
           if (li === 0 && (base === 'ٱ' || (base === 'ا' && !cur.maddSign && !cur.tanwin && next && (next.base === 'ل' || next.sukoon) && !cur.v))) {
             if (pw.isFirst) {
-              // Di awal bacaan: bunyikan hamzah wasl (`ءَ` untuk `ال`, else `ءِ`/`ءُ`)
               if (next && next.base === 'ل') push('ءَ', wi);
               else {
                 const third = lets.length > 2 ? lets[2] : null;
                 push(third && third.v === 'ُ' ? 'ءُ' : 'ءِ', wi);
               }
             }
-            // Saat wasl di tengah kalimat: gugur (diam)
             continue;
           }
-          // Alif di awal yang sudah berharakat `اَلْ` dalam teks Kemenag (e.g., `اَللّٰهُ`, `الَّذِيْ`)
           if (li === 0 && base === 'ا' && cur.v && !pw.isFirst && next && (next.base === 'ل' || next.sukoon) && (normW.startsWith('ال') || normW === 'ابن' || normW === 'اسم' || normW === 'استغفره')) {
-            // Pada mushaf Kemenag, `الَّذِيْ` / `اَصْحٰبِ` — hati-hati: hanya gugurkan jika benar hamzah wasl (seperti ال)
             if (normW.startsWith('ال') && !['الا', 'الم', 'الف', 'الله', 'اله', 'الذي', 'الذين', 'التي'].includes(normW)) {
-              // Umumnya `ال` di tengah kalimat hamzah wasl gugur
               continue;
             }
             if (['الله', 'الذي', 'الذين', 'التي'].includes(normW)) {
@@ -2117,27 +2118,23 @@
             }
           }
 
-          // Lewati `ل` pada Al-Syamsiyah (tetap lanjut ke huruf tasydid berikutnya)
           if (base === 'ل' && !cur.v && !cur.sukoon && next && SOLAR_SET.has(next.base) && li === 1 && (lets[0].base === 'ا' || lets[0].base === 'ٱ')) {
             continue;
           }
-          // Kasus `فِى` / `عَلَى` / `اِذَا` bertemu `ال` di kata berikutnya -> mad akhir gugur (Iltiqa' Sakinayn)
           if ((base === 'ي' || base === 'ى' || base === 'و' || base === 'ا') && !cur.v && !cur.tanwin && !cur.maddSign && li === lets.length - 1 && wi + 1 < parsed.length) {
             const nw = parsed[wi + 1];
             const nwStartsWasl = nw.letters.length > 1 && (nw.letters[0].base === 'ٱ' || (nw.letters[0].base === 'ا' && !nw.letters[0].maddSign && (nw.letters[1].base === 'ل' || nw.letters[1].sukoon)));
             if (nwStartsWasl && prev && ((prev.v === 'ِ' && (base === 'ي' || base === 'ى')) || (prev.v === 'ُ' && base === 'و') || (prev.v === 'َ' && (base === 'ا' || base === 'ى')))) {
-              continue; // Mad gugur karena bertemu sukun
+              continue;
             }
           }
 
-          // Cek apakah ada `ا`/`و`/`ي` polos sebagai huruf MAD (didahului fathah/dammah/kasrah sesuai)
           const isPlainMaddA = (base === 'ا' || base === 'ى') && !cur.v && !cur.tanwin && !cur.sukoon && !cur.shaddah && li > 0 && prev && prev.v === 'َ' && !prev.tanwin;
           const isPlainMaddW = base === 'و' && !cur.v && !cur.tanwin && !cur.shaddah && li > 0 && prev && prev.v === 'ُ' && !prev.tanwin && (cur.sukoon || !next || !next.v);
           const isPlainMaddY = (base === 'ي' || base === 'ى') && !cur.v && !cur.tanwin && !cur.shaddah && li > 0 && prev && prev.v === 'ِ' && !prev.tanwin && (cur.sukoon || !next || !next.v);
 
           if (isPlainMaddA || isPlainMaddW || isPlainMaddY) {
             const maddCh = isPlainMaddA ? 'ا' : isPlainMaddW ? 'ۥ' : 'ۦ';
-            // Tentukan panjang mad: 2 (Thabi'i), 4 (Muttasil / Munfasil / 'Arid), atau 6 (Lazim)
             let len = 2;
             const nextSpoken = getNextSpokenLetterInfo(wi, li);
             const nextHasHamzah = nextSpoken && nextSpoken.c === 'ء';
@@ -2146,13 +2143,12 @@
             } else if (cur.maddSign || nextHasHamzah) {
               len = 4;
             } else if (applyWaqf && li === lets.length - 2 && next && !next.shaddah) {
-              len = 4; // Madd 'Arid lis-Sukun
+              len = 4;
             }
             push(maddCh.repeat(len), wi);
             continue;
           }
 
-          // Penanganan `آ` (Hamzah + Madd Badal/Lazim)
           if (base === 'آ') {
             push('ءَ', wi);
             const nextHasShaddah = next && next.shaddah;
@@ -2160,10 +2156,8 @@
             continue;
           }
 
-          // Normalisasi semua kursi Hamzah ke `ء`
           if (base === 'أ' || base === 'إ' || base === 'ؤ' || base === 'ئ' || base === 'ٱ') base = 'ء';
           if (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign) {
-            // Alif berdiri di tengah kata / tanpa harakat
             if (prev && prev.dagger === 'ا') continue;
             if (prev && prev.v === 'َ') { push('اا', wi); continue; }
             if (li === 0) { push('ءَ', wi); continue; }
@@ -2179,10 +2173,8 @@
           if (base === 'ة' && isAtWaqf) base = 'ه';
           else if (base === 'ة') base = 'ت';
 
-          // Cek apakah ada efek idgham dari nun sakinah/tanwin kata sebelumnya
           const nextInfo = getNextSpokenLetterInfo(wi, li);
 
-          // Jika huruf ini adalah `ن` sukun (di tengah atau akhir kata) dan bertemu huruf tajwid
           if (base === 'ن' && !cur.v && !cur.tanwin && !cur.shaddah && (cur.sukoon || li === lets.length - 1 || (next && !next.v && next.base !== 'ا'))) {
             if (isAtWaqf) {
               push('ن', wi);
@@ -2190,13 +2182,11 @@
             }
             const res = emitNunSakinah(nextInfo, wi);
             if (res && nextInfo) {
-              // Cari kata/posisi huruf target agar saat dicetak tahu harus digandakan dengan ghunnah
               pendingDoubles[nextInfo.c] = { type: res, fromW: wi };
             }
             continue;
           }
 
-          // Mim Sakinah (Idgham Mimi / Ikhfa Syafawi / Izhar Syafawi)
           if (base === 'م' && !cur.v && !cur.tanwin && !cur.shaddah && (cur.sukoon || li === lets.length - 1)) {
             if (!isAtWaqf && nextInfo) {
               if (nextInfo.c === 'م') {
@@ -2212,7 +2202,6 @@
             continue;
           }
 
-          // Cetak konsonan utama (dengan shaddah, ghunnah, atau hasil idgham sebelumnya)
           const pd = pendingDoubles[base];
           if (pd) {
             delete pendingDoubles[base];
@@ -2226,16 +2215,14 @@
             push(base, wi);
           }
 
-          // Cetak Qalqalah (`ڇ`) jika huruf ق ط ب ج د berharakat sukun atau diwaqafkan
           const isConsSukun = cur.sukoon || (!cur.v && !cur.tanwin && !cur.shaddah && !cur.dagger);
           if (QALQALAH_SET.has(base) && (isAtWaqf || (isConsSukun && !cur.shaddah))) {
             push('ڇ', wi);
             continue;
           }
 
-          // Cetak harakat atau tanwin (gugurkan harakat jika waqf!)
           if (isAtWaqf) {
-            if (cur.tanwin === 'َ') push('َاا', wi); // Madd 'Iwadh (2 harakat)
+            if (cur.tanwin === 'َ') push('َاا', wi);
             continue;
           }
 
@@ -2247,7 +2234,6 @@
             push(cur.v, wi);
           }
 
-          // Alif khanjariyah / waw kecil / ya kecil pada huruf ini (mis. `اِلٰهِ`, `لَهٗ`, `الرَّحْمٰنِ`)
           if (cur.dagger) {
             const dLen = (cur.maddSign || (nextInfo && nextInfo.c === 'ء')) ? 4 : 2;
             push(cur.dagger.repeat(dLen), wi);
@@ -2257,13 +2243,11 @@
         }
       }
 
-      // Bersihkan sisa pending yang tidak terpakai (edge case)
       const phStr = out.map(x => x.c).join('');
       const wIdxArr = out.map(x => x.w);
       return { phStr, wIdxArr, words: parsed.map(p => ({ t: p.t, n: p.n, a: p.a })) };
     }
 
-    // Gabungkan simbol berulang (mad/dengung/ikhfa/iqlab) walau melintasi batas kata
     function tajTokensFixed(str, widx) {
       const toks = [];
       for (let i = 0; i < str.length; i++) {
@@ -2280,12 +2264,11 @@
       return toks;
     }
 
-    // Penjajaran token DP dengan bobot khusus (Makhraj sensitif, Harakat, Durasi Madd/Ghunnah)
     function alignTajweedTokens(expToks, heardToks) {
       const n = expToks.length, m = heardToks.length;
       const stride = m + 1;
       const dp = new Int32Array((n + 1) * stride);
-      const bt = new Uint8Array((n + 1) * stride); // 1=diag, 2=up(del exp), 3=left(ins heard)
+      const bt = new Uint8Array((n + 1) * stride);
       for (let i = 1; i <= n; i++) { dp[i * stride] = i * 10; bt[i * stride] = 2; }
       for (let j = 1; j <= m; j++) { dp[j] = j * 10; bt[j] = 3; }
 
@@ -2299,10 +2282,10 @@
             const diff = Math.abs(e.n - h.n);
             subCost = diff === 0 ? 0 : diff === 1 ? 2 : 5;
           } else if (HARAKAT_SET.has(e.c) && HARAKAT_SET.has(h.c)) {
-            subCost = 12; // Harakat tertukar -> Lahn Jali!
+            subCost = 12;
           } else if (isArabicConsonant(e.c) && isArabicConsonant(h.c)) {
             const hg = getMakhrajGroupIdx(h.c);
-            subCost = (eg >= 0 && eg === hg) ? 9 : 14; // Makhraj serumpun diprioritaskan agar terdeteksi tepat
+            subCost = (eg >= 0 && eg === hg) ? 9 : 14;
           } else {
             subCost = 16;
           }
@@ -2316,7 +2299,6 @@
         }
       }
 
-      // Backtrace
       const mapExpToHeard = new Int32Array(n).fill(-1);
       const inserted = [];
       let i = n, j = m;
@@ -2335,14 +2317,13 @@
       return { mapExpToHeard, inserted };
     }
 
-    // Evaluasi 3 pilar ketat (Kata & Harakat 50%, Makhraj 25%, Tajwid Durasi 25%)
+    // Evaluasi 3 pilar ketat tanpa sintaks `?.` / `??` agar aman di iOS 13–14
     function analyzeTajweedResult(phResult, heardStr, strictLevel) {
       const expToks = tajTokensFixed(phResult.phStr, phResult.wIdxArr);
       const heardToks = tajTokensFixed(heardStr, null);
       const isStrict = strictLevel === 'strict';
       const { mapExpToHeard, inserted } = alignTajweedTokens(expToks, heardToks);
 
-      // Siapkan struktur per kata untuk pewarnaan & inspeksi
       const wordInfos = phResult.words.map((w, wi) => ({
         idx: wi, t: w.t, a: w.a,
         totalTok: 0, exactTok: 0,
@@ -2356,8 +2337,9 @@
       const allTips = [];
 
       expToks.forEach((et, ei) => {
-        const primaryW = et.w >= 0 ? et.w : (et.ws[0] ?? 0);
+        const primaryW = et.w >= 0 ? et.w : (et.ws.length > 0 && et.ws[0] !== undefined ? et.ws[0] : 0);
         const wi = wordInfos[primaryW];
+        const wiText = wi ? wi.t : '';
         const hj = mapExpToHeard[ei];
         const ht = hj >= 0 ? heardToks[hj] : null;
         if (wi) wi.expStr += et.c.repeat(et.n);
@@ -2377,11 +2359,10 @@
         totalWordUnits++;
 
         if (!ht) {
-          // Token target hilang / terlewat
           if (isQalqalah) {
             tajErrors++;
             if (wi) { wi.tajErr++; wi.issues.push('Pantulan Qalqalah tidak terdengar jelas.'); }
-            allTips.push({ kind: 'qalqalah', wordIdx: primaryW, text: `Qalqalah kurang memantul di "${wi?.t || ''}"` });
+            allTips.push({ kind: 'qalqalah', wordIdx: primaryW, text: `Qalqalah kurang memantul di "${wiText}"` });
           } else {
             if (wi) { wi.fatalCount++; wi.issues.push(`Huruf/bunyi "${et.c}" terlewat atau belum terdengar.`); }
             if (isVow) harakatErrors++;
@@ -2390,39 +2371,36 @@
         }
 
         if (et.c === ht.c) {
-          // Simbol cocok! Cek durasi ketat untuk madd / ghunnah / ikhfa / iqlab
           wordHitUnits += 1;
           if (wi) wi.exactTok++;
           if (TAJ_EL.has(et.c) && et.n >= 2) {
             const diff = ht.n - et.n;
             const isMaddThabiiMissed = isMadd && et.n === 2 && ht.n < 2;
             const isShortGhunnah = (isGhunnah || isIkhfaIqlab) && ht.n <= 1;
-            const threshold = isStrict ? 2 : 2;
+            const threshold = 2;
             if (isMaddThabiiMissed) {
               maddThabiiErrors++; tajErrors++;
               if (wi) { wi.tajErr++; wi.fatalCount += isStrict ? 1 : 0; wi.issues.push(`Madd Thabi'i (2 harakat) dibaca pendek (~${ht.n}).`); }
-              allTips.push({ kind: 'mad_thabii', wordIdx: primaryW, text: `Madd Thabi'i kurang panjang pada "${wi?.t || ''}"` });
+              allTips.push({ kind: 'mad_thabii', wordIdx: primaryW, text: `Madd Thabi'i kurang panjang pada "${wiText}"` });
             } else if (isShortGhunnah) {
               tajErrors++;
-              if (wi) { wi.tajErr++; wi.issues.push(`Dengung (Ghunnah/Ikhfa) terlalu pendek atau putus.`); }
-              allTips.push({ kind: 'dengung', wordIdx: primaryW, text: `Dengung kurang tahan pada "${wi?.t || ''}"` });
+              if (wi) { wi.tajErr++; wi.issues.push('Dengung (Ghunnah/Ikhfa) terlalu pendek atau putus.'); }
+              allTips.push({ kind: 'dengung', wordIdx: primaryW, text: `Dengung kurang tahan pada "${wiText}"` });
             } else if (Math.abs(diff) >= threshold) {
               tajErrors++;
               const label = isMadd ? 'Mad' : isIkhfaIqlab ? 'Ikhfa/Iqlab' : 'Ghunnah';
               const dirTxt = diff < 0 ? 'kurang panjang' : 'terlalu panjang';
               if (wi) { wi.tajErr++; wi.issues.push(`${label} ${dirTxt} (target ~${et.n}, terdengar ~${ht.n}).`); }
-              allTips.push({ kind: isMadd ? 'mad' : 'dengung', wordIdx: primaryW, text: `${label} ${dirTxt} pada "${wi?.t || ''}"` });
+              allTips.push({ kind: isMadd ? 'mad' : 'dengung', wordIdx: primaryW, text: `${label} ${dirTxt} pada "${wiText}"` });
             }
           }
         } else if (isVow && HARAKAT_SET.has(ht.c)) {
-          // Harakat tertukar -> Lahn Jali!
           harakatErrors++;
           wordHitUnits += 0.2;
           const vName = c => c === 'َ' ? 'Fathah' : c === 'ِ' ? 'Kasrah' : 'Dammah';
           if (wi) { wi.fatalCount++; wi.issues.push(`Harakat tertukar (Lahn Jali): seharusnya ${vName(et.c)}, terdengar ${vName(ht.c)}.`); }
-          allTips.push({ kind: 'harakat', wordIdx: primaryW, text: `Salah harakat pada "${wi?.t || ''}" (${vName(et.c)} → ${vName(ht.c)})` });
+          allTips.push({ kind: 'harakat', wordIdx: primaryW, text: `Salah harakat pada "${wiText}" (${vName(et.c)} → ${vName(ht.c)})` });
         } else if (isCons && isArabicConsonant(ht.c)) {
-          // Makhraj / konsonan tertukar!
           makhrajErrors++;
           wordHitUnits += 0.35;
           const g1 = getMakhrajGroupIdx(et.c), g2 = getMakhrajGroupIdx(ht.c);
@@ -2432,9 +2410,8 @@
             if (isStrict) wi.fatalCount++;
             wi.issues.push(`Huruf tertukar${groupNote}: seharusnya "${et.c}", terdengar "${ht.c}".`);
           }
-          allTips.push({ kind: 'makhraj', wordIdx: primaryW, text: `Makhraj "${et.c}" → "${ht.c}" pada "${wi?.t || ''}"` });
+          allTips.push({ kind: 'makhraj', wordIdx: primaryW, text: `Makhraj "${et.c}" → "${ht.c}" pada "${wiText}"` });
         } else {
-          // Ketidaksesuaian umum lain
           if (wi) {
             if (isTajCheck) { wi.tajErr++; tajErrors++; }
             else { wi.fatalCount++; }
@@ -2443,7 +2420,6 @@
         }
       });
 
-      // Penalti untuk bunyi / huruf ekstra (insersi, termasuk pantulan qalqalah palsu / tawallud!)
       let extraPenalty = 0;
       let tawalludCount = 0;
       inserted.forEach(ins => {
@@ -2451,11 +2427,12 @@
         if (!ht) return;
         const nearExp = expToks[ins.nearExp];
         const wi = nearExp && nearExp.w >= 0 ? wordInfos[nearExp.w] : null;
+        const wiText = wi ? wi.t : '';
         if (ht.c === 'ڇ') {
           tawalludCount++; tajErrors++;
           extraPenalty += isStrict ? 1.2 : 0.6;
           if (wi) { wi.tajErr++; wi.issues.push('Pantulan ekstra (Tawallud) pada huruf yang bukan Qalqalah.'); }
-          allTips.push({ kind: 'tawallud', wordIdx: wi ? wi.idx : 0, text: `Pantulan berlebih pada "${wi?.t || ''}"` });
+          allTips.push({ kind: 'tawallud', wordIdx: wi ? wi.idx : 0, text: `Pantulan berlebih pada "${wiText}"` });
         } else {
           extraPenalty += isStrict ? 0.9 : 0.45;
           if (wi && isArabicConsonant(ht.c)) {
@@ -2464,7 +2441,6 @@
         }
       });
 
-      // Hitung 3 pilar terpisah (0–100%)
       const wordDenom = Math.max(1, totalWordUnits + extraPenalty);
       const wordPillar = Math.max(0, Math.min(100, Math.round((wordHitUnits / wordDenom) * 100 - harakatErrors * (isStrict ? 6 : 3))));
       const makhrajPillar = totalConsonants > 0
@@ -2476,12 +2452,10 @@
 
       let finalScore = Math.round(wordPillar * 0.50 + makhrajPillar * 0.25 + tajPillar * 0.25);
 
-      // Tutup celah skor palsu 100% di mode Setoran Ketat bila ada Lahn Jali / Madd Thabi'i / Makhraj salah
       const hasLahnJali = harakatErrors > 0 || maddThabiiErrors > 0;
       if (isStrict && hasLahnJali) finalScore = Math.min(finalScore, 84);
       if (isStrict && makhrajErrors > 0) finalScore = Math.min(finalScore, 89);
 
-      // Tetapkan warna akhir setiap kata (hijau / kuning / merah)
       wordInfos.forEach(wi => {
         const ratio = wi.totalTok > 0 ? wi.exactTok / wi.totalTok : 1;
         if (wi.fatalCount > 0 || ratio < 0.55) wi.color = 'r';
@@ -2518,13 +2492,11 @@
     let childPlaybackAudio = null;
     let lastAnalysisWordInfos = [];
 
-    // Live audio meter & timer
     let analyserNode = null;
     let meterRafId = null;
     let timerIntervalId = null;
     let recordStartTs = 0;
 
-    // Web Speech fallback state
     let speechRecognition = null;
     let committedText = '';
     let sessionText = '';
@@ -2651,7 +2623,6 @@
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('recitationScreen').classList.remove('hidden');
 
-      // Mulai unduh model Tajwid v2 di latar belakang bila mode Tajwid aktif
       if (reciteEngine === 'tajweed' && tajState === 'idle') {
         ensureTajweedLoaded(true);
       }
@@ -2811,19 +2782,18 @@
       startRecitationRecording();
     }
 
-    // Memulai rekaman (CEGAH silent fallback saat model AI belum siap!)
     async function startRecitationRecording() {
       stopAllMurattal();
-      getSharedAudioContext(); // Unlock AudioContext pada klik user (penting untuk iOS Safari!)
+      getSharedAudioContext();
 
       if (reciteEngine === 'tajweed' && tajState !== 'ready') {
         const modalText = document.getElementById('modelChoiceText');
         if (tajState === 'loading') {
-          modalText.textContent = 'Model Tajwid AI (23 MB) sedang diunduh. Mau tunggu sebentar sampai siap agar akurasi maksimal, atau pakai Mode Ringan dulu?';
+          modalText.textContent = 'Model Tajwid AI (~25,9 MB) sedang diunduh. Mau tunggu sebentar sampai siap agar akurasi maksimal, atau pakai Mode Ringan dulu?';
         } else if (tajState === 'error') {
           modalText.textContent = `Model Tajwid AI gagal dimuat (${tajLastError || 'cek internet'}). Coba muat ulang atau pakai Mode Ringan (Web Speech)?`;
         } else {
-          modalText.textContent = 'Model Tajwid AI (23 MB) belum dimuat. Mau muat sekarang agar makhraj & mad diperiksa lokal, atau pakai Mode Ringan?';
+          modalText.textContent = 'Model Tajwid AI (~25,9 MB) belum dimuat. Mau muat sekarang agar makhraj & mad diperiksa lokal, atau pakai Mode Ringan?';
         }
         document.getElementById('modelChoiceModal').classList.remove('hidden');
         return;
@@ -2841,8 +2811,12 @@
 
     // --- JALUR A: REKAMAN RAW AUDIO UNTUK MODEL TAJWID v2 ---
     async function startTajweedRecording() {
+      if (!window.isSecureContext) {
+        showInfo('Perlu Alamat HTTPS atau localhost', 'Browser memblokir mikrofon jika file dibuka langsung dari File Manager (file://) atau http:// biasa. Unggah halaman ke hosting ber-HTTPS (GitHub Pages / Netlify / Vercel) atau jalankan lewat localhost.');
+        return;
+      }
       if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) {
-        showInfo('Mikrofon Tidak Didukung', 'Browser ini tidak mendukung perekaman audio lokal. Gunakan Chrome, Edge, atau Safari terbaru.');
+        showInfo('Mikrofon Tidak Didukung', 'Browser ini tidak mendukung perekaman audio lokal. Gunakan Chrome, Edge, atau Safari terbaru (dan bukan in-app browser WA/IG).');
         return;
       }
       const mySession = ++recSession;
@@ -2852,7 +2826,6 @@
       const useNoiseFilter = document.getElementById('noiseFilterToggle').checked;
       let stream;
       try {
-        // RAW AUDIO: matikan filter panggilan telepon bawaan browser agar mad panjang & ghunnah tidak terpotong!
         stream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: useNoiseFilter,
@@ -2870,7 +2843,6 @@
       micStream = stream;
       isRecordingRecite = true;
 
-      // Setup indikator volume live via AnalyserNode
       try {
         const ac = getSharedAudioContext();
         if (ac) {
@@ -2904,8 +2876,13 @@
         }
       }, 250);
 
-      // Pilih MIME terbaik & aman untuk iOS Safari
-      const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+      // Deteksi Safari / iOS: utamakan audio/mp4 dan start() tanpa timeslice agar container MP4 utuh
+      const ua = navigator.userAgent || '';
+      const isAppleWebKit = /iPhone|iPad|iPod/i.test(ua) || (/Safari/i.test(ua) && !/Chrome|Chromium|Android|Edg/i.test(ua));
+      const mimeCandidates = isAppleWebKit
+        ? ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']
+        : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+      const mime = mimeCandidates.find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
       const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       const chunks = [];
       rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
@@ -2925,7 +2902,19 @@
       };
 
       mediaRecorder = rec;
-      rec.start(250);
+      try {
+        if (isAppleWebKit) {
+          rec.start();
+        } else {
+          rec.start(250);
+        }
+      } catch (err) {
+        stream.getTracks().forEach(t => t.stop());
+        stopLiveMeters();
+        isRecordingRecite = false;
+        showInfo('Gagal Memulai Rekaman', 'Browser belum bisa memulai perekaman audio. Coba muat ulang atau gunakan Mode Ringan (Web Speech).');
+        return;
+      }
 
       document.getElementById('startReciteBtn').classList.add('hidden');
       document.getElementById('stopReciteBtn').classList.remove('hidden');
@@ -2933,7 +2922,6 @@
       document.getElementById('micStatusText').innerHTML = '<span class="text-rose-600">🔴 Merekam bacaan...</span> (Mode: ' + (useNoiseFilter ? 'Filter Bising' : 'Audio Mentah / Akurat') + ')';
     }
 
-    // Pipeline evaluasi main-thread dengan guard sesi & jeda 1 frame agar animasi loading tampil
     async function runTajweedFinishPipeline(blob, mySession) {
       const banner = document.getElementById('analyzingBanner');
       const bannerTxt = document.getElementById('analyzingText');
@@ -2942,7 +2930,6 @@
       document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan adik secara lokal...';
       if (isReciteTextHidden) toggleReciteTextVisibility();
 
-      // Jeda 1 frame agar UI status sempat dirender browser sebelum komputasi main-thread
       await new Promise(r => setTimeout(r, 50));
       if (mySession !== recSession) return;
 
@@ -2986,7 +2973,6 @@
           return;
         }
 
-        // Bangun target kata + skrip fonetik Hafs berbatas kata bersih
         const target = getCurrentReciteTarget();
         const wordEntries = [];
         target.ayahsList.forEach(a => {
@@ -3002,14 +2988,13 @@
           avgConf
         });
       } catch (err) {
-        if (mySession !== recSession) return; // Guard sesi di catch agar tidak mereset layar baru!
+        if (mySession !== recSession) return;
         banner.classList.add('hidden');
         resetRecitationState();
         showInfo('Gagal Menganalisis Audio', `Terjadi kendala saat memproses rekaman di perangkat: ${err && err.message ? err.message : err}. Coba ulangi atau gunakan Mode Ringan (Web Speech).`);
       }
     }
 
-    // Nilai ulang rekaman terakhir (misal setelah mengganti mode Ramah Anak <-> Setoran Ketat!)
     function recheckLastRecording() {
       if (!recordedChildBlob || reciteEngine !== 'tajweed' || tajState !== 'ready') return;
       const mySession = ++recSession;
@@ -3020,7 +3005,7 @@
     function startWebSpeechRecording() {
       const API = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!API) {
-        showInfo('Browser Belum Mendukung', 'Mode Ringan (Web Speech) membutuhkan Chrome, Edge, atau Safari terbaru.');
+        showInfo('Browser Belum Mendukung', 'Mode Ringan (Web Speech) membutuhkan Chrome, Edge, atau Safari terbaru (tidak tersedia di Firefox dan sebagian HP Huawei).');
         return;
       }
       const mySession = ++recSession;
@@ -3051,7 +3036,7 @@
         lastRecError = e.error;
         if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
           stopRecitationCleanup(); resetRecitationState();
-          showInfo('Akses Mikrofon Ditolak', 'Izinkan akses mikrofon di pengaturan browser, lalu coba lagi.');
+          showInfo('Akses Mikrofon Ditolak', 'Izinkan akses mikrofon di pengaturan browser, lalu coba lagi. Jika dibuka lewat file://, jalankan lewat HTTPS atau localhost.');
         } else if (e.error === 'network') {
           stopRecitationCleanup(); resetRecitationState();
           showInfo('Perlu Internet', 'Mode Ringan (Web Speech) memakai server browser sehingga butuh internet aktif.');
@@ -3088,11 +3073,10 @@
         document.getElementById('startReciteBtn').classList.remove('hidden');
         document.getElementById('analyzingBanner').classList.remove('hidden');
         document.getElementById('analyzingText').textContent = 'Menutup rekaman...';
-        releaseMicStream(); // Memicu rec.onstop -> runTajweedFinishPipeline()
+        releaseMicStream();
         return;
       }
 
-      // Jalur Web Speech
       document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan...';
       const snap = (committedText + ' ' + sessionText).trim() || latestCapturedText;
       let done = false;
@@ -3116,7 +3100,6 @@
       const target = getCurrentReciteTarget();
       const words = [];
       target.ayahsList.forEach(a => a.ar.split(/\s+/).filter(Boolean).forEach(t => words.push({ t, n: normalizeArabic(t), a: a.num })));
-      // Penjajaran huruf sederhana untuk mode ringan
       const T = []; words.forEach((w, wi) => { for (const c of w.n) T.push({ c, wi }); });
       const S = [...spoken.replace(/\s+/g, '')];
       const n = T.length, m = S.length;
@@ -3211,7 +3194,6 @@
       lastAnalysisWordInfos = analysis.wordInfos;
       const score = analysis.finalScore;
 
-      // Render kata-kata Arab interaktif dengan warna hijau / kuning / merah & penanda nomor ayat
       let lastAyahNum = null;
       const htmlParts = [];
       analysis.wordInfos.forEach((wi, idx) => {
@@ -3227,7 +3209,6 @@
       document.getElementById('reciteArabicContainer').innerHTML = htmlParts.join(' ');
       document.getElementById('micStatusText').textContent = 'Selesai! Ketuk kata berwarna untuk melihat rincian koreksi.';
 
-      // Tampilkan kartu evaluasi & 3 pilar
       const card = document.getElementById('reciteEvaluationCard');
       card.classList.remove('hidden');
       document.getElementById('threePillarsBox').classList.remove('hidden');
@@ -3257,7 +3238,7 @@
       } else if (score >= 60) {
         card.className = 'rounded-3xl p-5 border-2 border-amber-400 bg-amber-50 mt-4 animate-pop';
         emoji.textContent = '✨';
-        title.textContent = analysis.hasLahnJali ? 'Hampir Bagus — Perbaiki Harakat / Madd Thabi\'i!' : 'Bagus, Yuk Haluskan Bagian Kuning!';
+        title.textContent = analysis.hasLahnJali ? "Hampir Bagus — Perbaiki Harakat / Madd Thabi'i!" : 'Bagus, Yuk Haluskan Bagian Kuning!';
         title.className = 'font-bold text-lg sm:text-xl text-amber-900';
         sub.textContent = 'Ketuk kata berwarna kuning/merah di atas untuk melihat bagian yang perlu diperbaiki.';
         pill.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-amber-400 bg-amber-100 text-amber-800';
@@ -3273,7 +3254,6 @@
         playWrongSound();
       }
 
-      // Daftar temuan & ayat lemah
       const fix = document.getElementById('reciteFixList');
       const weakTags = [];
       if (analysis.harakatErrors > 0) weakTags.push('Harakat (Lahn Jali)');
@@ -3307,7 +3287,6 @@
         fix.innerHTML = lines.join('');
       }
 
-      // Panel debug fonetik untuk guru / orang tua
       if (phResult.phStr) {
         document.getElementById('debugPhoneticDetails').classList.remove('hidden');
         document.getElementById('dbgTargetPh').textContent = phResult.phStr;
@@ -3326,7 +3305,6 @@
       document.getElementById('approveReciteBtn').textContent =
         (score >= 85 && !analysis.hasLahnJali) ? '⭐ Ambil Bintang (+1)' : '⭐ Disetujui Ayah/Bunda (+1)';
 
-      // Simpan riwayat setoran ke localStorage untuk rapor perkembangan
       saveReciteHistoryEntry({
         target: target.label,
         score,
