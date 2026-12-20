@@ -136,8 +136,8 @@
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Total Bintang Tersimpan -->
-      <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl">
+      <!-- Total Bintang Tersimpan (tampil saat masuk permainan / setoran) -->
+      <div id="headerStarBadge" class="hidden flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl">
         <span class="text-xl">⭐</span>
         <span id="totalStarsDisplay" class="font-bold text-amber-700 text-base sm:text-lg">0</span>
       </div>
@@ -168,7 +168,7 @@
     <section id="homeScreen" class="bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-sky-200 animate-pop">
       <div class="text-center mb-6">
         <span class="inline-block bg-emerald-100 text-emerald-700 font-semibold text-xs sm:text-sm px-3 py-1 rounded-full mb-2 border border-emerald-300">
-          ✨ Belajar, Bermain & Setor Tajwid Juz 30 (Lokal & Privat) ✨
+          ✨ Belajar, Bermain &amp; Setor Tajwid Juz 30 ✨
         </span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Assalamu'alaikum, Juara!</h2>
         <p class="text-slate-600 text-sm sm:text-base mt-1">Pilih paket surat dan mode latihanmu hari ini:</p>
@@ -230,7 +230,7 @@
       <div>
         <label class="font-bold text-slate-700 text-base sm:text-lg flex items-center gap-2 mb-3">
           <span class="bg-amber-500 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-sm">2</span>
-          Pilih Permainan & Setoran:
+          Pilih Permainan &amp; Setoran:
         </label>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -242,7 +242,7 @@
             </div>
             <div>
               <h3 class="text-lg sm:text-xl font-bold mb-1">Sambung Ayat</h3>
-              <p class="text-sky-100 text-xs sm:text-sm">Dengarkan & pilih lanjutan ayat berikutnya yang tepat!</p>
+              <p class="text-sky-100 text-xs sm:text-sm">Dengarkan &amp; pilih lanjutan ayat berikutnya yang tepat!</p>
             </div>
           </button>
 
@@ -266,7 +266,7 @@
             </div>
             <div>
               <h3 class="text-lg sm:text-xl font-bold mb-1">Setor Hafalan</h3>
-              <p class="text-emerald-50 text-xs sm:text-sm">Evaluasi lokal: Madd Thabi'i, harakat, makhraj & ghunnah!</p>
+              <p class="text-emerald-50 text-xs sm:text-sm">Evaluasi lokal: mad, harakat, makhraj &amp; ghunnah secara seimbang!</p>
             </div>
           </button>
         </div>
@@ -330,7 +330,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- LAYAR 3: MODE 3 - SETOR HAFALAN & EVALUASI TAJWID AI v4 (NON-WORKER) -->
+    <!-- LAYAR 3: MODE 3 - SETOR HAFALAN & EVALUASI TAJWID AI v4 -->
     <!-- =================================================================== -->
     <section id="recitationScreen" class="hidden bg-white/95 rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-emerald-300 animate-pop">
       <!-- Header Mode Setor -->
@@ -344,7 +344,7 @@
             🤖 AI Tajwid: Belum Dimuat
           </span>
           <button onclick="toggleReciteSettingsPanel()" class="btn-kid bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-800 px-2.5 py-1.5 rounded-xl font-bold text-xs" title="Pengaturan Penilai & Rapor">
-            ⚙️ Atur & Rapor
+            ⚙️ Atur &amp; Rapor
           </button>
         </div>
 
@@ -367,7 +367,7 @@
       <!-- Panel Pengaturan Penilai & Rapor Orang Tua (Collapsible) -->
       <div id="reciteSettingsPanel" class="hidden mb-4 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3 animate-pop">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h4 class="font-bold text-sm text-slate-800">⚙️ Pengaturan Mesin Penilai & Ketelitian</h4>
+          <h4 class="font-bold text-sm text-slate-800">⚙️ Pengaturan Mesin Penilai &amp; Rapor</h4>
           <button onclick="openHistoryModal()" class="text-xs font-bold text-sky-700 bg-sky-100 hover:bg-sky-200 border border-sky-300 px-3 py-1 rounded-xl">
             📊 Lihat Rapor Riwayat (<span id="historyCountBadge">0</span>)
           </button>
@@ -391,19 +391,11 @@
             </p>
           </div>
 
-          <!-- Tingkat Ketelitian -->
-          <div class="bg-white rounded-xl p-2.5 border border-slate-200">
-            <p class="font-bold text-slate-700 mb-1.5">Tingkat Penilaian:</p>
-            <div class="flex gap-1.5">
-              <button id="strictKidBtn" onclick="setStrictMode('kid')" class="flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-sky-500 text-white border-sky-600 text-xs">
-                🌱 Ramah Anak
-              </button>
-              <button id="strictExamBtn" onclick="setStrictMode('strict')" class="flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-white text-slate-600 border-slate-200 text-xs">
-                🎯 Setoran Ketat
-              </button>
-            </div>
-            <p class="mt-2 pt-2 border-t border-slate-100 text-[11px] leading-snug text-slate-600">
-              <strong>Ramah Anak</strong> memberi toleransi lebih longgar bagi pemula. <strong>Setoran Ketat</strong> menahan skor tinggi jika masih ada <em>harakat</em>, <em>makhraj</em>, atau <em>Madd Thabi'i</em> yang salah.
+          <!-- Penjelasan Satu Standar Penilaian Seimbang -->
+          <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex flex-col justify-center">
+            <p class="font-bold text-slate-700 mb-1">⚖️ Standar Penilaian Seimbang:</p>
+            <p class="text-[11px] leading-snug text-slate-600">
+              Fokus pada kebenaran <strong>makhraj</strong>, <strong>harakat</strong>, dan <strong>rentang tajwid Hafs</strong> yang wajar (mis. <em>Madd 'Arid</em> 2–6 harakat, <em>Madd Munfasil</em> 2–5, dan <em>ghunnah</em> alami). Tidak menuntut angka 100% — catatan warna membantu menyimak bagian yang perlu diasah bersama guru atau orang tua.
             </p>
           </div>
         </div>
@@ -411,7 +403,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
             <input type="checkbox" id="noiseFilterToggle" class="w-4 h-4 accent-emerald-600" />
-            <span>Filter bising mikrofon <span class="text-slate-400 font-normal">(hanya aktifkan di ruangan ramai — bisa memotong mad panjang & akhir lirih)</span></span>
+            <span>Filter bising mikrofon <span class="text-slate-400 font-normal">(hanya aktifkan di ruangan ramai — bisa memotong mad panjang &amp; akhir lirih)</span></span>
           </label>
           <button id="loadTajNowBtn" onclick="ensureTajweedLoaded(true)" class="font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-xl">
             📥 Muat / Cek Model AI
@@ -419,7 +411,7 @@
         </div>
 
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900">
-          ℹ️ <strong>Batasan model HisnLabs/tajweed-v2:</strong> tidak mendengar tebal-tipis (<em>tafkhim/tarqiq</em>) pada huruf <strong>ر</strong> & lafadz <strong>الله</strong>, dan data latih utamanya adalah suara qari dewasa pria (suara anak bisa memengaruhi kepekaan). Selalu jadikan ini pendamping latihan, bukan pengganti guru <em>talaqqi</em>.
+          ℹ️ <strong>Batasan model HisnLabs/tajweed-v2:</strong> tidak mendengar tebal-tipis (<em>tafkhim/tarqiq</em>) pada huruf <strong>ر</strong> &amp; lafadz <strong>الله</strong>, serta suara melalui speaker/mikrofon HP atau suara anak dapat sedikit mengubah kepekaan. Gunakan selalu sebagai pendamping latihan bersama guru/orang tua.
         </div>
       </div>
 
@@ -448,7 +440,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
         <span class="text-xs sm:text-sm font-bold text-slate-600" id="reciteTargetTitle">Target: Surat An-Nas</span>
         <div class="flex items-center gap-2">
-          <span id="modeStrictBadge" class="text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full">🎯 Setoran Ketat</span>
+          <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full">⚖️ Standar Seimbang</span>
           <button id="toggleMaskTextBtn" onclick="toggleReciteTextVisibility()" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-1 rounded-xl">
             🙈 Tutup Teks
           </button>
@@ -508,7 +500,7 @@
 
           <button id="stopReciteBtn" onclick="stopRecitationRecording()" class="hidden is-recording btn-kid bg-rose-500 hover:bg-rose-600 border-2 border-rose-700 text-white font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl flex items-center gap-2">
             <span>⏹️</span>
-            <span>Selesai Baca & Cek</span>
+            <span>Selesai Baca &amp; Cek</span>
           </button>
 
           <button id="listenExampleBtn" onclick="playReciteReferenceAudio()" class="btn-kid bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-sky-800 font-bold text-sm sm:text-base px-4 py-3.5 rounded-2xl flex items-center gap-1.5">
@@ -517,11 +509,11 @@
           </button>
         </div>
 
-        <!-- Kotak Proses Analisis (muncul 1 frame sebelum komputasi main-thread 1-5s) -->
+        <!-- Kotak Proses Analisis -->
         <div id="analyzingBanner" class="hidden w-full bg-indigo-50 border-2 border-indigo-300 text-indigo-900 rounded-2xl p-3.5 text-center font-bold text-sm animate-pop">
           <div class="flex items-center justify-center gap-2">
             <span class="animate-spin inline-block text-lg">⏳</span>
-            <span id="analyzingText">Menyiapkan audio & menganalisis makhraj/tajwid...</span>
+            <span id="analyzingText">Menyiapkan audio &amp; menganalisis makhraj/tajwid...</span>
           </div>
           <p class="text-[11px] font-medium text-indigo-700 mt-1">Tunggu sebentar ya (sekitar 1–5 detik di HP, layar mungkin berhenti sejenak).</p>
         </div>
@@ -555,7 +547,7 @@
         <div id="threePillarsBox" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
           <div class="bg-white/90 rounded-2xl p-3 border border-slate-200">
             <div class="flex justify-between items-center text-xs font-bold text-slate-600 mb-1">
-              <span>📖 Kata & Harakat (50%)</span>
+              <span>📖 Kata &amp; Harakat (50%)</span>
               <span id="pillarWordPct" class="text-slate-900">0%</span>
             </div>
             <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
@@ -590,9 +582,9 @@
         <!-- Legenda Warna Kata -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold bg-white/80 p-2.5 rounded-xl border border-slate-200 mb-3">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Tepat</span>
-            <span class="flex items-center gap-1 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Kurang Tepat (Tajwid / Makhraj)</span>
-            <span class="flex items-center gap-1 text-rose-700"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Salah Fatal / Terlewat</span>
+            <span class="flex items-center gap-1 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Baik</span>
+            <span class="flex items-center gap-1 text-amber-700"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Perlu Dicek (Tajwid/Makhraj)</span>
+            <span class="flex items-center gap-1 text-rose-700"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Terlewat / Salah Jelas</span>
           </div>
           <span class="text-[11px] text-slate-500 font-medium">Ketuk kata Arab di atas untuk melihat rincian!</span>
         </div>
@@ -708,18 +700,18 @@
     </div>
   </div>
 
-  <!-- MODAL PILIHAN SAAT MODEL AI BELUM SIAP (CEGAH SILENT FALLBACK) -->
+  <!-- MODAL PILIHAN SAAT MODEL AI BELUM SIAP -->
   <div id="modelChoiceModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-sky-300 text-center animate-pop">
       <div class="text-5xl mb-2">🤖</div>
       <h3 class="text-xl font-bold text-slate-800 mb-1">Model Tajwid AI Belum Siap</h3>
-      <p id="modelChoiceText" class="text-sm text-slate-600 mb-3">Agar penilaian makhraj & tajwid akurat, kita perlu memuat model lokal (~25,9 MB) sekali saja. Mau tunggu model siap atau pakai Mode Ringan?</p>
+      <p id="modelChoiceText" class="text-sm text-slate-600 mb-3">Agar penilaian makhraj &amp; tajwid akurat, kita perlu memuat model lokal (~25,9 MB) sekali saja. Mau tunggu model siap atau pakai Mode Ringan?</p>
       <p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-4 text-left leading-snug">
         💡 <strong>Beda singkat:</strong> <em>Tajwid AI</em> cek <em>mad/ghunnah/makhraj</em> lokal di HP (offline setelah unduh ~25,9 MB), sedangkan <em>Web Speech</em> lebih ringan &amp; online tapi hanya mencocokkan teks kata tanpa panjang tajwid.
       </p>
       <div class="flex flex-col gap-2.5">
         <button onclick="chooseWaitForTajweed()" class="btn-kid w-full bg-emerald-500 hover:bg-emerald-600 border-2 border-emerald-700 text-white font-bold py-3 rounded-2xl">
-          📥 Muat & Tunggu AI Tajwid Siap
+          📥 Muat &amp; Tunggu AI Tajwid Siap
         </button>
         <button onclick="chooseWebSpeechNow()" class="btn-kid w-full bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 font-bold py-2.5 rounded-2xl text-sm">
           ⚡ Pakai Mode Cepat (Web Speech) Sekarang
@@ -745,7 +737,7 @@
     </div>
   </div>
 
-  <!-- MODAL NOTIFIKASI UMUM (PENGGANTI alert()) -->
+  <!-- MODAL NOTIFIKASI UMUM -->
   <div id="infoModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-sky-300 text-center animate-pop">
       <div class="text-5xl mb-2">🎙️</div>
@@ -934,7 +926,6 @@
     let juz30LoadPromise = null;
     const QURAN_DATA = [...PART1_SURAHS, ...EXTRA_JUZ30_META.map(m => ({ ...m, ayahs: [] }))];
 
-    // Pulihkan cache Juz 30 bila pernah diunduh
     (function restoreJuz30Cache() {
       try {
         const raw = localStorage.getItem(JUZ30_CACHE_KEY);
@@ -962,7 +953,7 @@
       return text.replace(/^bismi\s*(allahi|llahi|llaahir)\s*(ar)?rahma+ni\s*(ar)?rahee?m\s*/i, '').trim();
     }
 
-    function loadRemainingJuz30Surahs(showBanner = false) {
+    function loadRemainingJuz30Surahs(showBanner) {
       if (QURAN_DATA.every(s => s.ayahs && s.ayahs.length > 0)) return Promise.resolve(true);
       if (juz30LoadPromise) return juz30LoadPromise;
 
@@ -1078,7 +1069,7 @@
       window.speechSynthesis.speak(u);
     }
 
-    function playAyahMurattal(sNum, aNum, arFallback, btnEl = null, onComplete = null) {
+    function playAyahMurattal(sNum, aNum, arFallback, btnEl, onComplete) {
       if (!onComplete) stopAllMurattal();
       if (!soundEnabled) return;
       if (btnEl) {
@@ -1136,19 +1127,22 @@
       if (q) playAyahMurattal(q.surahNumber, q.ayahNumber, q.arabic, document.getElementById('playQuestionAudioBtn'));
     }
 
-    function playTone(freq, type = 'sine', duration = 0.14, delay = 0) {
+    function playTone(freq, type, duration, delay) {
       if (!soundEnabled) return;
+      const tp = type || 'sine';
+      const dur = duration || 0.14;
+      const dl = delay || 0;
       try {
         const ac = getSharedAudioContext();
         if (!ac) return;
         const osc = ac.createOscillator();
         const gain = ac.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
-        gain.gain.setValueAtTime(0.16, ac.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + duration);
+        osc.type = tp;
+        osc.frequency.setValueAtTime(freq, ac.currentTime + dl);
+        gain.gain.setValueAtTime(0.16, ac.currentTime + dl);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dl + dur);
         osc.connect(gain); gain.connect(ac.destination);
-        osc.start(ac.currentTime + delay); osc.stop(ac.currentTime + delay + duration);
+        osc.start(ac.currentTime + dl); osc.stop(ac.currentTime + dl + dur);
       } catch (e) {}
     }
 
@@ -1220,8 +1214,8 @@
     }
 
     function closeSurahPickerModal() { playClickSound(); document.getElementById('surahModal').classList.add('hidden'); }
-    function toggleAllSurahs(state) { playClickSound(); document.querySelectorAll('.surah-cb').forEach(cb => cb.checked = state); }
-    function selectPartInModal(p) { playClickSound(); document.querySelectorAll('.surah-cb').forEach(cb => cb.checked = parseInt(cb.dataset.part, 10) === p); }
+    function toggleAllSurahs(state) { playClickSound(); document.querySelectorAll('.surah-cb').forEach(cb => { cb.checked = state; }); }
+    function selectPartInModal(p) { playClickSound(); document.querySelectorAll('.surah-cb').forEach(cb => { cb.checked = parseInt(cb.dataset.part, 10) === p; }); }
 
     function saveSurahSelection() {
       const checked = Array.from(document.querySelectorAll('.surah-cb:checked')).map(cb => cb.value);
@@ -1244,7 +1238,7 @@
       const c = [...arr];
       for (let i = c.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [c[i], c[j]] = [c[j], c[i]];
+        const tmp = c[i]; c[i] = c[j]; c[j] = tmp;
       }
       return c;
     }
@@ -1315,6 +1309,7 @@
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('recitationScreen').classList.add('hidden');
       document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('headerStarBadge').classList.remove('hidden');
       renderCurrentQuestion();
     }
 
@@ -1417,7 +1412,7 @@
     function goHomeSafe() { if (!document.getElementById('gameScreen').classList.contains('hidden')) confirmExitGame(); else goHome(); }
     function goHome() {
       stopAllMurattal(); stopRecitationCleanup(); playClickSound();
-      ['exitConfirmModal', 'gameScreen', 'resultScreen', 'recitationScreen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['exitConfirmModal', 'gameScreen', 'resultScreen', 'recitationScreen', 'headerStarBadge'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('homeScreen').classList.remove('hidden');
     }
     function showInfo(title, text) {
@@ -1428,9 +1423,7 @@
     function closeInfoModal() { document.getElementById('infoModal').classList.add('hidden'); }
 
     // =========================================================================
-    // 5. KONFIGURASI MODEL TAJWID v2 (DIPIN REVISI, MAIN THREAD TANPA WORKER)
-    // Menggunakan varian MatMul-only int8 (Conv tetap FP32) agar bebas error
-    // ConvInteger(10) pada backend WASM onnxruntime-web.
+    // 5. KONFIGURASI MODEL TAJWID v2 (SINGLE-THREAD WASM, MATMUL INT8)
     // =========================================================================
     const TAJ_REV = 'b3b0503d32b4d9a8a0447880b4564fd3e9d69c15';
     const TAJ_MODEL_URL = 'https://huggingface.co/quran-program/practice-listener-models/resolve/main/tajweed-v2/model-int8-matmul.onnx';
@@ -1447,12 +1440,9 @@
     let tajConfig = null;
     let tajLoadPromise = null;
     let tajLastError = '';
-
-    // Pengaturan aktif Mode 3
     let reciteEngine = 'tajweed'; // 'tajweed' | 'webspeech'
-    let strictMode = 'strict';    // 'strict' | 'kid'
 
-    function updateTajStatusUI(text, tone = 'slate') {
+    function updateTajStatusUI(text, tone) {
       const pill = document.getElementById('tajStatusPill');
       if (!pill) return;
       const styles = {
@@ -1479,15 +1469,15 @@
       const chunks = [];
       let received = 0;
       while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        received += value.byteLength;
+        const res = await reader.read();
+        if (res.done) break;
+        chunks.push(res.value);
+        received += res.value.byteLength;
         if (onProgress) onProgress(received, total);
       }
       const out = new Uint8Array(received);
       let pos = 0;
-      for (const c of chunks) { out.set(c, pos); pos += c.byteLength; }
+      for (let i = 0; i < chunks.length; i++) { out.set(chunks[i], pos); pos += chunks[i].byteLength; }
       return out;
     }
 
@@ -1502,12 +1492,10 @@
       }
     }
 
-    // Memuat model Tajwid v2 & config.json (single-thread WASM, tanpa Web Worker)
-    async function ensureTajweedLoaded(showBox = false) {
+    async function ensureTajweedLoaded(showBox) {
       if (tajState === 'ready' && tajSession && tajConfig) return true;
       if (tajLoadPromise) return tajLoadPromise;
 
-      // Cegah unduh sia-sia ~25,9 MB pada browser lama (mis. iOS 14 ke bawah) yang belum mendukung BigInt64Array / WASM
       if (typeof BigInt64Array === 'undefined' || typeof WebAssembly === 'undefined') {
         tajState = 'error';
         tajLastError = 'Browser ini (mis. iOS 14 ke bawah) belum mendukung BigInt64Array / WebAssembly untuk Tajwid AI. Silakan pakai Mode Ringan (Web Speech).';
@@ -1626,7 +1614,7 @@
     const N_FFT = 400;
     const HOP_LENGTH = 160;
     const N_MELS = 80;
-    const MAX_FRAMES = 3000;  // batas maksimum model (30 detik)
+    const MAX_FRAMES = 3000;
 
     const HANN_400 = new Float32Array(N_FFT);
     for (let n = 0; n < N_FFT; n++) {
@@ -1786,7 +1774,8 @@
       return rendered.getChannelData(0);
     }
 
-    function trimLeadingTrailingSilence(pcm, keepMarginSec = 0.12) {
+    function trimLeadingTrailingSilence(pcm, keepMarginSec) {
+      const marginSec = typeof keepMarginSec === 'number' ? keepMarginSec : 0.14;
       const win = 320;
       const numWins = Math.floor(pcm.length / win);
       if (numWins < 4) return pcm;
@@ -1801,24 +1790,26 @@
         if (r > peakRms) peakRms = r;
       }
       if (peakRms < 0.004) return new Float32Array(0);
-      const thr = Math.max(0.004, peakRms * 0.05);
+      const thr = Math.max(0.004, peakRms * 0.045);
       let first = 0, last = numWins - 1;
       while (first < numWins && rmsArr[first] < thr) first++;
       while (last > first && rmsArr[last] < thr) last--;
-      const margin = Math.round(keepMarginSec * SAMPLE_RATE);
+      const margin = Math.round(marginSec * SAMPLE_RATE);
       const start = Math.max(0, first * win - margin);
       const end = Math.min(pcm.length, (last + 1) * win + margin);
       return pcm.slice(start, end);
     }
 
-    function addSilencePadding(pcm, pad = PAD_SAMPLES) {
-      const out = new Float32Array(pcm.length + pad * 2);
-      out.set(pcm, pad);
+    function addSilencePadding(pcm, pad) {
+      const pLen = typeof pad === 'number' ? pad : PAD_SAMPLES;
+      const out = new Float32Array(pcm.length + pLen * 2);
+      out.set(pcm, pLen);
       return out;
     }
 
-    function splitPcmIntoChunks(trimmedPcm, maxChunkSec = 27.0) {
-      const maxLen = Math.floor(maxChunkSec * SAMPLE_RATE);
+    function splitPcmIntoChunks(trimmedPcm, maxChunkSec) {
+      const maxSec = typeof maxChunkSec === 'number' ? maxChunkSec : 27.0;
+      const maxLen = Math.floor(maxSec * SAMPLE_RATE);
       if (trimmedPcm.length <= maxLen) return [trimmedPcm];
       const chunks = [];
       let cursor = 0;
@@ -1888,14 +1879,13 @@
       return { mel, nFrames };
     }
 
-    // Menjalankan inferensi CTC `HisnLabs/tajweed-v2` tanpa literal 0n agar aman di iOS lama
     async function runTajweedInferenceOnChunk(paddedPcm) {
       if (typeof BigInt64Array === 'undefined') {
         throw new Error('Browser ini belum mendukung BigInt64Array (diperlukan iOS 15+ / Chrome modern). Gunakan Mode Ringan (Web Speech).');
       }
-      const { mel, nFrames } = computeWhisperLogMel(paddedPcm);
-      const melTensor = new ort.Tensor('float32', mel, [1, N_MELS, nFrames]);
-      const riwayaArr = new BigInt64Array(1); // otomatis bernilai 0 (Hafs) tanpa literal 0n
+      const resMel = computeWhisperLogMel(paddedPcm);
+      const melTensor = new ort.Tensor('float32', resMel.mel, [1, N_MELS, resMel.nFrames]);
+      const riwayaArr = new BigInt64Array(1);
       const riwayaTensor = new ort.Tensor('int64', riwayaArr, [1]);
       const out = await tajSession.run({ mel: melTensor, riwaya: riwayaTensor });
       const logprobs = out.logprobs || out[Object.keys(out)[0]];
@@ -1926,13 +1916,13 @@
       }
       return {
         decoded,
-        frames: nFrames,
+        frames: resMel.nFrames,
         avgConf: confCnt > 0 ? confSum / confCnt : 0
       };
     }
 
     // =========================================================================
-    // 7. PHONETIZER HAFS 'AN 'ASIM BERBATAS KATA BERSIH
+    // 7. PHONETIZER HAFS 'AN 'ASIM (KEMENAG + UTSMANI, RENTANG DURASI WAJAR)
     // =========================================================================
     const QALQALAH_SET = new Set(['ق', 'ط', 'ب', 'ج', 'د']);
     const SOLAR_SET = new Set(['ت', 'ث', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ل', 'ن']);
@@ -1941,7 +1931,6 @@
     const IDGHAM_BI_NM = new Set(['ن', 'م']);
     const IDGHAM_BI_WY = new Set(['و', 'ي']);
     const HARAKAT_SET = new Set(['َ', 'ُ', 'ِ']);
-    const TANWIN_SET = new Set(['ً', 'ٌ', 'ٍ']);
     const TAJ_MADD = new Set(['ا', 'ۥ', 'ۦ']);
     const TAJ_EL = new Set(['ا', 'ۥ', 'ۦ', 'ن', 'م', 'ں', '۾']);
 
@@ -1990,23 +1979,31 @@
         .trim();
     }
 
+    // Parsing huruf Arab tahan kedua format (Kemenag Indonesia & Uthmani API)
     function parseArabicWord(rawWord) {
       let s = rawWord
-        .replace(/[\u06D6-\u06DC\u06DE\u06E9\u06ED\u0640\u06DF\u06E0\u06E2\u06E3\u06EA-\u06EC]/g, '')
-        .replace(/ـ/g, '');
-      s = s.replace(/\u06E1/g, '\u0652')
-           .replace(/\u06E7/g, 'ي')
-           .replace(/\u06E5/g, 'و')
-           .replace(/\u06E6/g, 'ي')
-           .replace(/\u0657/g, 'ُ\u06E5')
-           .replace(/\u0656/g, 'ِ\u06E6')
-           .replace(/[\u08F0-\u08FF]/g, '');
+        // Ubah kombinasi tatweel/ya dengan hamzah di atas/bawah menjadi hamzah utuh 'ء'
+        .replace(/\u0640\u0654/g, 'ء')
+        .replace(/\u0640\u0655/g, 'ء')
+        .replace(/\u0649\u0655/g, 'ء')
+        .replace(/\u0649\u0654/g, 'ء')
+        .replace(/\u064A\u0654/g, 'ئ')
+        .replace(/\u0648\u0654/g, 'ؤ')
+        .replace(/\u0627\u0654/g, 'أ')
+        .replace(/\u0627\u0655/g, 'إ')
+        // Simpan U+06E4 (small high madda) & U+06E2 (iqlab), hapus tanda waqf & tatweel lain
+        .replace(/[\u06D6-\u06DC\u06DE\u06DF\u06E0\u06E2\u06E3\u06E9-\u06EC\u06ED\u0640]/g, '')
+        .replace(/\u06E1/g, '\u0652')
+        .replace(/\u06E7/g, 'ي')
+        .replace(/\u0657/g, '\u064F\u06E5')
+        .replace(/\u0656/g, '\u0650\u06E6')
+        .replace(/[\u08F0-\u08FF]/g, '');
 
       const letters = [];
       for (let i = 0; i < s.length; i++) {
         const ch = s[i];
         const code = ch.charCodeAt(0);
-        const isMark = (code >= 0x064B && code <= 0x0655) || ch === '\u0670' || ch === '\u06E5' || ch === '\u06E6' || ch === '\u0653' || ch === '\u0654' || ch === '\u0655' || ch === '\u06E8';
+        const isMark = (code >= 0x064B && code <= 0x0655) || ch === '\u0670' || ch === '\u06E4' || ch === '\u06E5' || ch === '\u06E6' || ch === '\u06E8';
         if (isMark) {
           if (letters.length === 0) continue;
           const prev = letters[letters.length - 1];
@@ -2018,21 +2015,30 @@
           else if (ch === '\u064B') prev.tanwin = 'َ';
           else if (ch === '\u064C') prev.tanwin = 'ُ';
           else if (ch === '\u064D') prev.tanwin = 'ِ';
-          else if (ch === '\u0670') prev.dagger = 'ا';
-          else if (ch === '\u06E5') prev.dagger = 'ۥ';
-          else if (ch === '\u06E6') prev.dagger = 'ۦ';
-          else if (ch === '\u0653') prev.maddSign = true;
-          else if (ch === '\u0654') { prev.hamzaAbove = true; }
+          else if (ch === '\u0670') {
+            prev.dagger = 'ا';
+            if (!prev.v && !prev.tanwin && prev.base !== 'ا' && prev.base !== 'ٱ') prev.v = 'َ';
+          }
+          else if (ch === '\u06E5') {
+            prev.dagger = 'ۥ';
+            if (!prev.v && !prev.tanwin) prev.v = 'ُ';
+          }
+          else if (ch === '\u06E6') {
+            prev.dagger = 'ۦ';
+            if (!prev.v && !prev.tanwin) prev.v = 'ِ';
+          }
+          else if (ch === '\u0653' || ch === '\u06E4') prev.maddSign = true;
           else if (ch === '\u06E8') prev.smallNun = true;
         } else {
           if (/[\u0621-\u064A\u0671]/.test(ch)) {
-            letters.push({ base: ch, v: '', shaddah: false, sukoon: false, tanwin: '', dagger: '', maddSign: false, silent: false });
+            letters.push({ base: ch, v: '', shaddah: false, sukoon: false, tanwin: '', dagger: '', maddSign: false });
           }
         }
       }
       return letters;
     }
 
+    // Membangun token fonetik berbatas kata lengkap dengan rentang [minLen, maxLen] kaidah Hafs
     function phonetizeWordList(wordEntries) {
       const parsed = wordEntries.map((we, idx) => ({
         t: we.t,
@@ -2043,20 +2049,33 @@
         letters: parseArabicWord(we.t)
       }));
 
+      function isPrefixedWaslAt(lets, li) {
+        if (li !== 1 || lets.length < 3) return false;
+        const prev = lets[0], cur = lets[1], next = lets[2];
+        const isPrefix = prev.base === 'و' || prev.base === 'ف' || prev.base === 'ب' || prev.base === 'ك';
+        const isPlainA = cur.base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign;
+        const nextIsWaslTarget = (next.base === 'ل' && !next.v && !next.tanwin) || next.sukoon;
+        return isPrefix && isPlainA && nextIsWaslTarget;
+      }
+
       function getNextSpokenLetterInfo(wIdx, lIdx) {
         let w = wIdx, l = lIdx + 1;
         while (w < parsed.length) {
           const lets = parsed[w].letters;
           while (l < lets.length) {
             const cur = lets[l];
-            if (l === 0 && (cur.base === 'ٱ' || (cur.base === 'ا' && !cur.v && !cur.tanwin && !cur.maddSign && lets.length > 1 && (lets[1].base === 'ل' || lets[1].sukoon)))) {
+            if (l === 0 && (cur.base === 'ٱ' || (cur.base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign && lets.length > 1 && (lets[1].base === 'ل' || lets[1].sukoon || (lets[1].shaddah && SOLAR_SET.has(lets[1].base)))))) {
               l++; continue;
             }
-            if (cur.base === 'ل' && l === 1 && !cur.v && !cur.sukoon && lets.length > 2 && SOLAR_SET.has(lets[2].base)) {
+            if (isPrefixedWaslAt(lets, l)) {
+              l++; continue;
+            }
+            if (cur.base === 'ل' && !cur.v && !cur.sukoon && l + 1 < lets.length && SOLAR_SET.has(lets[l + 1].base) && ((l === 1 && (lets[0].base === 'ا' || lets[0].base === 'ٱ')) || (l === 2 && (lets[1].base === 'ا' || lets[1].base === 'ٱ')))) {
               l++; continue;
             }
             let c = cur.base;
             if (c === 'أ' || c === 'إ' || c === 'آ' || c === 'ؤ' || c === 'ئ' || c === 'ٱ') c = 'ء';
+            else if (c === 'ا' && (cur.v || cur.tanwin || cur.dagger === 'ا')) c = 'ء';
             return { c, isWordStart: w !== wIdx, letter: cur };
           }
           w++; l = 0;
@@ -2064,18 +2083,39 @@
         return null;
       }
 
-      const out = [];
-      const push = (str, w) => { for (const ch of str) out.push({ c: ch, w }); };
+      let nextRunId = 1;
+      const outToks = [];
+
+      function pushChars(str, w) {
+        for (let i = 0; i < str.length; i++) {
+          outToks.push({ c: str[i], n: 1, w: w, ws: [w], rule: '', minLen: 1, maxLen: 1, isLin: false, runId: 0 });
+        }
+      }
+
+      function pushElongation(ch, nomLen, w, rule, minLen, maxLen, isLin) {
+        outToks.push({
+          c: ch,
+          n: nomLen,
+          w: w,
+          ws: [w],
+          rule: rule || '',
+          minLen: minLen,
+          maxLen: maxLen,
+          isLin: !!isLin,
+          runId: nextRunId++
+        });
+      }
 
       function emitNunSakinah(nextInfo, w) {
-        if (!nextInfo) { push('ن', w); return false; }
+        if (!nextInfo) { pushChars('ن', w); return false; }
         const nc = nextInfo.c;
-        if (IZHAR_SET.has(nc)) { push('ن', w); return false; }
-        if (nc === 'ب') { push('۾۾۾', w); return false; }
+        if (IZHAR_SET.has(nc)) { pushChars('ن', w); return false; }
+        if (nc === 'ب') { pushElongation('۾', 3, w, 'iqlab', 2, 5, false); return false; }
         if (IDGHAM_BILA.has(nc)) { return 'double_bila'; }
         if (IDGHAM_BI_NM.has(nc)) { return 'double_ghunnah'; }
         if (IDGHAM_BI_WY.has(nc)) { return 'double_wy'; }
-        push('ںںں', w); return false;
+        pushElongation('ں', 3, w, 'ikhfa', 2, 5, false);
+        return false;
       }
 
       const pendingDoubles = {};
@@ -2093,172 +2133,236 @@
           const isAtWaqf = applyWaqf && isLastLetter;
           let base = cur.base;
 
+          // 1. Alif diam setelah fathatain atau jamak (عَمِلُوا, وَتَوَاصَوْا, اَنَا۠)
           if (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign) {
+            if (li === lets.length - 1 && prev && prev.tanwin === 'َ') continue;
             if (li === lets.length - 1 && prev && (prev.base === 'و' || prev.base === 'ن') && (normW === 'انا' || prev.sukoon || (!prev.v && !prev.tanwin))) {
               continue;
             }
           }
 
-          if (li === 0 && (base === 'ٱ' || (base === 'ا' && !cur.maddSign && !cur.tanwin && next && (next.base === 'ل' || next.sukoon) && !cur.v))) {
+          // 2. Hamzah+alif kecil pada Kemenag: اٰ (contoh: اٰمَنُوْا, وَاٰمَنَهُمْ) -> ءَ + Madd Badal
+          if (base === 'ا' && cur.dagger === 'ا' && !cur.v && !cur.tanwin) {
+            pushChars('ءَ', wi);
+            if (cur.maddSign) pushElongation('ا', 4, wi, 'madd_muttasil', 3, 6, false);
+            else pushElongation('ا', 2, wi, 'madd_badal', 2, 4, false);
+            continue;
+          }
+
+          // 3. Kata khusus dengan Hamzatul Wasl di awal (اَللّٰهُ, الَّذِيْ, الَّتِيْ)
+          if (li === 0 && (normW === 'الله' || normW === 'اللهم' || normW === 'الذي' || normW === 'الذين' || normW === 'التي')) {
+            if (pw.isFirst) pushChars('ءَ', wi);
+            continue;
+          }
+
+          // 4. Hamzatul Wasl di awal kata (ا / ٱ tanpa harakat sebelum ل atau sukun)
+          if (li === 0 && (base === 'ٱ' || (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign && next && (next.base === 'ل' || next.sukoon || (next.shaddah && SOLAR_SET.has(next.base)))))) {
             if (pw.isFirst) {
-              if (next && next.base === 'ل') push('ءَ', wi);
+              if (next && next.base === 'ل') pushChars('ءَ', wi);
               else {
                 const third = lets.length > 2 ? lets[2] : null;
-                push(third && third.v === 'ُ' ? 'ءُ' : 'ءِ', wi);
+                pushChars(third && third.v === 'ُ' ? 'ءُ' : 'ءِ', wi);
               }
             }
             continue;
           }
-          if (li === 0 && base === 'ا' && cur.v && !pw.isFirst && next && (next.base === 'ل' || next.sukoon) && (normW.startsWith('ال') || normW === 'ابن' || normW === 'اسم' || normW === 'استغفره')) {
-            if (normW.startsWith('ال') && !['الا', 'الم', 'الف', 'الله', 'اله', 'الذي', 'الذين', 'التي'].includes(normW)) {
-              continue;
-            }
-            if (['الله', 'الذي', 'الذين', 'التي'].includes(normW)) {
-              continue;
-            }
-          }
 
-          if (base === 'ل' && !cur.v && !cur.sukoon && next && SOLAR_SET.has(next.base) && li === 1 && (lets[0].base === 'ا' || lets[0].base === 'ٱ')) {
+          // 5. Hamzatul Wasl setelah awalan وَ/فَ/بِ/كَ (contoh: وَالْعَصْرِ, وَالنَّاسِ, وَاسْتَغْفِرْهُ, وَّامْرَاَتُهٗ, بِالصَّبْرِ)
+          if (isPrefixedWaslAt(lets, li)) {
             continue;
           }
+
+          // 6. Lam Syamsiyah (ل tidak dibaca setelah الـ baik di awal maupun setelah awalan وَ/فَ/بِ/كَ)
+          if (base === 'ل' && !cur.v && !cur.sukoon && next && SOLAR_SET.has(next.base) &&
+              ((li === 1 && (lets[0].base === 'ا' || lets[0].base === 'ٱ')) ||
+               (li === 2 && (lets[1].base === 'ا' || lets[1].base === 'ٱ') && !lets[1].v))) {
+            continue;
+          }
+
+          // 7. Huruf kursi penyerta dagger (contoh: ى setelah هٰ pada اَلْهٰىكُمُ, عَلٰى, اَغْنٰى) agar tidak dobel mad
+          if (prev && (((base === 'ا' || base === 'ى') && prev.dagger === 'ا') ||
+                       (base === 'و' && prev.dagger === 'ۥ') ||
+                       ((base === 'ي' || base === 'ى') && prev.dagger === 'ۦ'))) {
+            continue;
+          }
+
+          // 8. Iltiqa' Sakinain: huruf mad di akhir kata bertemu kata berawalan Hamzatul Wasl (contoh: فِى الْعُقَدِ, عَمِلُوا الصّٰلِحٰتِ)
           if ((base === 'ي' || base === 'ى' || base === 'و' || base === 'ا') && !cur.v && !cur.tanwin && !cur.maddSign && li === lets.length - 1 && wi + 1 < parsed.length) {
             const nw = parsed[wi + 1];
-            const nwStartsWasl = nw.letters.length > 1 && (nw.letters[0].base === 'ٱ' || (nw.letters[0].base === 'ا' && !nw.letters[0].maddSign && (nw.letters[1].base === 'ل' || nw.letters[1].sukoon)));
+            const nwStartsWasl = nw.letters.length > 1 && (nw.letters[0].base === 'ٱ' || (nw.letters[0].base === 'ا' && !nw.letters[0].maddSign && (nw.letters[1].base === 'ل' || nw.letters[1].sukoon || (nw.letters[1].shaddah && SOLAR_SET.has(nw.letters[1].base))) && (!nw.letters[0].v || nw.n === 'الله' || nw.n === 'الذي' || nw.n === 'الذين' || nw.n === 'التي')));
             if (nwStartsWasl && prev && ((prev.v === 'ِ' && (base === 'ي' || base === 'ى')) || (prev.v === 'ُ' && base === 'و') || (prev.v === 'َ' && (base === 'ا' || base === 'ى')))) {
               continue;
             }
           }
 
+          // 9. Mad Lin saat waqf (contoh: خَوْفٍ, قُرَيْشٍ, الصَّيْفِ, الْبَيْتِ -> و / ي)
+          if (applyWaqf && li === lets.length - 2 && prev && prev.v === 'َ' && (base === 'و' || base === 'ي') && !cur.v && !cur.tanwin && !cur.shaddah && next && !next.shaddah) {
+            pushElongation(base, 2, wi, 'madd_lin', 2, 7, true);
+            continue;
+          }
+
+          // 10. Huruf Mad utama (ا / و / ي / ى) dengan rentang durasi Hafs
           const isPlainMaddA = (base === 'ا' || base === 'ى') && !cur.v && !cur.tanwin && !cur.sukoon && !cur.shaddah && li > 0 && prev && prev.v === 'َ' && !prev.tanwin;
           const isPlainMaddW = base === 'و' && !cur.v && !cur.tanwin && !cur.shaddah && li > 0 && prev && prev.v === 'ُ' && !prev.tanwin && (cur.sukoon || !next || !next.v);
           const isPlainMaddY = (base === 'ي' || base === 'ى') && !cur.v && !cur.tanwin && !cur.shaddah && li > 0 && prev && prev.v === 'ِ' && !prev.tanwin && (cur.sukoon || !next || !next.v);
 
           if (isPlainMaddA || isPlainMaddW || isPlainMaddY) {
             const maddCh = isPlainMaddA ? 'ا' : isPlainMaddW ? 'ۥ' : 'ۦ';
-            let len = 2;
             const nextSpoken = getNextSpokenLetterInfo(wi, li);
-            const nextHasHamzah = nextSpoken && nextSpoken.c === 'ء';
-            if (next && (next.shaddah || (next.sukoon && isAtWaqf))) {
-              len = 6;
-            } else if (cur.maddSign || nextHasHamzah) {
-              len = 4;
+            const nextIsHamzahSameWord = nextSpoken && !nextSpoken.isWordStart && nextSpoken.c === 'ء';
+            const nextIsHamzahNextWord = nextSpoken && nextSpoken.isWordStart && nextSpoken.c === 'ء';
+            if (next && (next.shaddah || (next.sukoon && isAtWaqf && li < lets.length - 2))) {
+              pushElongation(maddCh, 6, wi, 'madd_lazim', 4, 7, false);
+            } else if (nextIsHamzahSameWord) {
+              pushElongation(maddCh, 4, wi, 'madd_muttasil', 3, 6, false);
+            } else if (cur.maddSign || nextIsHamzahNextWord) {
+              pushElongation(maddCh, 4, wi, 'madd_munfasil', 2, 6, false);
             } else if (applyWaqf && li === lets.length - 2 && next && !next.shaddah) {
-              len = 4;
+              pushElongation(maddCh, 4, wi, 'madd_arid', 2, 7, false);
+            } else {
+              pushElongation(maddCh, 2, wi, 'madd_thabii', 2, 4, false);
             }
-            push(maddCh.repeat(len), wi);
             continue;
           }
 
+          // 11. Alif Maddah (آ)
           if (base === 'آ') {
-            push('ءَ', wi);
-            const nextHasShaddah = next && next.shaddah;
-            push('ا'.repeat(nextHasShaddah ? 6 : cur.maddSign ? 4 : 2), wi);
+            pushChars('ءَ', wi);
+            if (next && next.shaddah) pushElongation('ا', 6, wi, 'madd_lazim', 4, 7, false);
+            else if (cur.maddSign) pushElongation('ا', 4, wi, 'madd_muttasil', 3, 6, false);
+            else pushElongation('ا', 2, wi, 'madd_badal', 2, 4, false);
             continue;
           }
 
-          if (base === 'أ' || base === 'إ' || base === 'ؤ' || base === 'ئ' || base === 'ٱ') base = 'ء';
-          if (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign) {
-            if (prev && prev.dagger === 'ا') continue;
-            if (prev && prev.v === 'َ') { push('اا', wi); continue; }
-            if (li === 0) { push('ءَ', wi); continue; }
+          // 12. Normalisasi Hamzah (termasuk plain 'ا' berharakat pada mushaf Kemenag seperti اَعُوْذُ, اِلٰهِ, اَحَدٌ, بِاَصْحٰبِ)
+          if (base === 'أ' || base === 'إ' || base === 'ؤ' || base === 'ئ' || base === 'ٱ') {
+            base = 'ء';
+          } else if (base === 'ا' && (cur.v || cur.tanwin)) {
+            base = 'ء';
+          } else if (base === 'ا' && !cur.v && !cur.tanwin && !cur.dagger && !cur.maddSign) {
+            if (li === 0) pushChars('ءَ', wi);
+            else if (prev && prev.v === 'َ') pushElongation('ا', 2, wi, 'madd_thabii', 2, 4, false);
             continue;
           }
           if (base === 'ى') {
-            if (cur.dagger === 'ا' || (prev && prev.v === 'َ')) {
+            if (prev && prev.v === 'َ') {
               const nextSpoken = getNextSpokenLetterInfo(wi, li);
-              push('ا'.repeat(cur.maddSign || (nextSpoken && nextSpoken.c === 'ء') ? 4 : 2), wi);
+              if (cur.maddSign || (nextSpoken && nextSpoken.c === 'ء')) {
+                pushElongation('ا', 4, wi, nextSpoken && !nextSpoken.isWordStart ? 'madd_muttasil' : 'madd_munfasil', 2, 6, false);
+              } else {
+                pushElongation('ا', 2, wi, 'madd_thabii', 2, 4, false);
+              }
             }
             continue;
           }
+
+          // 13. Ta Marbuthah
           if (base === 'ة' && isAtWaqf) base = 'ه';
           else if (base === 'ة') base = 'ت';
 
-          const nextInfo = getNextSpokenLetterInfo(wi, li);
-
-          if (base === 'ن' && !cur.v && !cur.tanwin && !cur.shaddah && (cur.sukoon || li === lets.length - 1 || (next && !next.v && next.base !== 'ا'))) {
-            if (isAtWaqf) {
-              push('ن', wi);
+          // 14. Idgham Mutajanisayn / Mutaqaribayn (contoh: عَبَدْتُّمْ -> عَبَتتُم)
+          if (!cur.v && !cur.tanwin && !cur.shaddah && next && next.shaddah) {
+            if ((base === 'د' && next.base === 'ت') ||
+                (base === 'ت' && (next.base === 'ط' || next.base === 'د')) ||
+                (base === 'ط' && next.base === 'ت') ||
+                (base === 'ذ' && next.base === 'ظ') ||
+                (base === 'ث' && next.base === 'ذ') ||
+                (base === 'ب' && next.base === 'م') ||
+                (base === 'ق' && next.base === 'ك')) {
               continue;
             }
+          }
+
+          const nextInfo = getNextSpokenLetterInfo(wi, li);
+
+          // 15. Nun Sakinah
+          if (base === 'ن' && !cur.v && !cur.tanwin && !cur.shaddah && (cur.sukoon || li === lets.length - 1 || (next && !next.v && next.base !== 'ا'))) {
+            if (isAtWaqf) { pushChars('ن', wi); continue; }
             const res = emitNunSakinah(nextInfo, wi);
-            if (res && nextInfo) {
-              pendingDoubles[nextInfo.c] = { type: res, fromW: wi };
-            }
+            if (res && nextInfo) pendingDoubles[nextInfo.c] = { type: res };
             continue;
           }
 
+          // 16. Mim Sakinah
           if (base === 'م' && !cur.v && !cur.tanwin && !cur.shaddah && (cur.sukoon || li === lets.length - 1)) {
             if (!isAtWaqf && nextInfo) {
-              if (nextInfo.c === 'م') {
-                pendingDoubles['م'] = { type: 'double_ghunnah', fromW: wi };
-                continue;
-              }
-              if (nextInfo.c === 'ب') {
-                push('۾۾۾', wi);
-                continue;
-              }
+              if (nextInfo.c === 'م') { pendingDoubles['م'] = { type: 'double_ghunnah' }; continue; }
+              if (nextInfo.c === 'ب') { pushElongation('۾', 3, wi, 'ikhfa_syafawi', 2, 5, false); continue; }
             }
-            push('م', wi);
+            pushChars('م', wi);
             continue;
           }
 
+          // 17. Konsonan utama + Tasydid / Idgham
           const pd = pendingDoubles[base];
           if (pd) {
             delete pendingDoubles[base];
-            if (pd.type === 'double_ghunnah') push(base.repeat(4), wi);
-            else if (pd.type === 'double_wy') push(base.repeat(3), wi);
-            else push(base + base, wi);
+            if (pd.type === 'double_ghunnah') pushElongation(base, 4, wi, 'ghunnah', 2, 5, false);
+            else if (pd.type === 'double_wy') pushElongation(base, 3, wi, 'idgham_wy', 2, 5, false);
+            else pushChars(base + base, wi);
           } else if (cur.shaddah) {
-            if (base === 'ن' || base === 'م') push(base.repeat(4), wi);
-            else push(base + base, wi);
+            if (base === 'ن' || base === 'م') pushElongation(base, 4, wi, 'ghunnah', 2, 5, false);
+            else pushChars(base + base, wi);
           } else {
-            push(base, wi);
+            pushChars(base, wi);
           }
 
+          // 18. Qalqalah
           const isConsSukun = cur.sukoon || (!cur.v && !cur.tanwin && !cur.shaddah && !cur.dagger);
           if (QALQALAH_SET.has(base) && (isAtWaqf || (isConsSukun && !cur.shaddah))) {
-            push('ڇ', wi);
+            pushChars('ڇ', wi);
             continue;
           }
 
+          // 19. Waqf akhir ayat
           if (isAtWaqf) {
-            if (cur.tanwin === 'َ') push('َاا', wi);
+            if (cur.tanwin === 'َ') {
+              pushChars('َ', wi);
+              pushElongation('ا', 2, wi, 'madd_iwad', 2, 4, false);
+            }
             continue;
           }
 
+          // 20. Harakat & Tanwin
           if (cur.tanwin) {
-            push(cur.tanwin, wi);
+            pushChars(cur.tanwin, wi);
             const res = emitNunSakinah(nextInfo, wi);
-            if (res && nextInfo) pendingDoubles[nextInfo.c] = { type: res, fromW: wi };
+            if (res && nextInfo) pendingDoubles[nextInfo.c] = { type: res };
           } else if (cur.v) {
-            push(cur.v, wi);
+            pushChars(cur.v, wi);
           }
 
+          // 21. Dagger alif / waw shilah / ya shilah
           if (cur.dagger) {
-            const dLen = (cur.maddSign || (nextInfo && nextInfo.c === 'ء')) ? 4 : 2;
-            push(cur.dagger.repeat(dLen), wi);
+            const nextIsHamzahSameWord = nextInfo && !nextInfo.isWordStart && nextInfo.c === 'ء';
+            const nextIsHamzahNextWord = nextInfo && nextInfo.isWordStart && nextInfo.c === 'ء';
+            if (nextIsHamzahSameWord) pushElongation(cur.dagger, 4, wi, 'madd_muttasil', 3, 6, false);
+            else if (cur.maddSign || nextIsHamzahNextWord) pushElongation(cur.dagger, 4, wi, 'madd_munfasil', 2, 6, false);
+            else pushElongation(cur.dagger, 2, wi, 'madd_thabii', 2, 4, false);
           } else if (cur.maddSign && base === 'ا') {
-            push('اا', wi);
+            pushElongation('ا', 2, wi, 'madd_thabii', 2, 4, false);
           }
         }
       }
 
-      const phStr = out.map(x => x.c).join('');
-      const wIdxArr = out.map(x => x.w);
-      return { phStr, wIdxArr, words: parsed.map(p => ({ t: p.t, n: p.n, a: p.a })) };
+      const phStr = outToks.map(t => t.c.repeat(t.n)).join('');
+      return {
+        phStr: phStr,
+        expToks: outToks,
+        words: parsed.map(p => ({ t: p.t, n: p.n, a: p.a }))
+      };
     }
 
-    function tajTokensFixed(str, widx) {
+    // Tokenizer khusus string output CTC dari model `HisnLabs/tajweed-v2`
+    function tokenizeHeard(str) {
       const toks = [];
       for (let i = 0; i < str.length; i++) {
         const c = str[i];
-        const w = widx ? widx[i] : -1;
         const last = toks[toks.length - 1];
         if (TAJ_EL.has(c) && last && last.c === c) {
           last.n++;
-          if (w >= 0 && !last.ws.includes(w)) last.ws.push(w);
         } else {
-          toks.push({ c, n: 1, w, ws: w >= 0 ? [w] : [] });
+          toks.push({ c: c, n: 1 });
         }
       }
       return toks;
@@ -2279,8 +2383,14 @@
           const h = heardToks[j - 1];
           let subCost;
           if (e.c === h.c) {
-            const diff = Math.abs(e.n - h.n);
-            subCost = diff === 0 ? 0 : diff === 1 ? 2 : 5;
+            if ((TAJ_EL.has(e.c) || e.isLin) && e.maxLen > e.minLen) {
+              if (h.n >= e.minLen && h.n <= e.maxLen) subCost = 0;
+              else if (h.n === e.minLen - 1 || h.n === e.maxLen + 1) subCost = 2;
+              else subCost = 5;
+            } else {
+              const diff = Math.abs(e.n - h.n);
+              subCost = diff === 0 ? 0 : diff === 1 ? 2 : 5;
+            }
           } else if (HARAKAT_SET.has(e.c) && HARAKAT_SET.has(h.c)) {
             subCost = 12;
           } else if (isArabicConsonant(e.c) && isArabicConsonant(h.c)) {
@@ -2314,30 +2424,32 @@
           j--;
         }
       }
-      return { mapExpToHeard, inserted };
+      return { mapExpToHeard: mapExpToHeard, inserted: inserted };
     }
 
-    // Evaluasi 3 pilar ketat tanpa sintaks `?.` / `??` agar aman di iOS 13–14
-    function analyzeTajweedResult(phResult, heardStr, strictLevel) {
-      const expToks = tajTokensFixed(phResult.phStr, phResult.wIdxArr);
-      const heardToks = tajTokensFixed(heardStr, null);
-      const isStrict = strictLevel === 'strict';
-      const { mapExpToHeard, inserted } = alignTajweedTokens(expToks, heardToks);
+    // Evaluasi Standar Seimbang (satu standar adil sesuai kaidah Hafs & realitas mikrofon HP)
+    function analyzeTajweedResult(phResult, heardStr) {
+      const expToks = phResult.expToks;
+      const heardToks = tokenizeHeard(heardStr);
+      const align = alignTajweedTokens(expToks, heardToks);
+      const mapExpToHeard = align.mapExpToHeard;
+      const inserted = align.inserted;
 
       const wordInfos = phResult.words.map((w, wi) => ({
         idx: wi, t: w.t, a: w.a,
         totalTok: 0, exactTok: 0,
-        fatalCount: 0, makhrajErr: 0, tajErr: 0,
+        missedCount: 0, harakatErr: 0, makhrajErr: 0, tajErr: 0,
         issues: [], expStr: '', heardStr: ''
       }));
 
       let totalWordUnits = 0, wordHitUnits = 0;
-      let harakatErrors = 0, makhrajErrors = 0, tajErrors = 0, maddThabiiErrors = 0;
+      let harakatErrors = 0, makhrajErrors = 0, tajErrWeight = 0, maddMissedCount = 0;
       let totalConsonants = 0, totalTajPoints = 0;
       const allTips = [];
 
-      expToks.forEach((et, ei) => {
-        const primaryW = et.w >= 0 ? et.w : (et.ws.length > 0 && et.ws[0] !== undefined ? et.ws[0] : 0);
+      for (let ei = 0; ei < expToks.length; ei++) {
+        const et = expToks[ei];
+        const primaryW = et.w >= 0 ? et.w : 0;
         const wi = wordInfos[primaryW];
         const wiText = wi ? wi.t : '';
         const hj = mapExpToHeard[ei];
@@ -2348,8 +2460,8 @@
 
         const isCons = isArabicConsonant(et.c);
         const isVow = HARAKAT_SET.has(et.c);
-        const isMadd = TAJ_MADD.has(et.c);
-        const isGhunnah = (et.c === 'ن' || et.c === 'م') && et.n >= 3;
+        const isMadd = TAJ_MADD.has(et.c) || et.isLin;
+        const isGhunnah = (et.c === 'ن' || et.c === 'م') && et.maxLen >= 3;
         const isIkhfaIqlab = et.c === 'ں' || et.c === '۾';
         const isQalqalah = et.c === 'ڇ';
         const isTajCheck = isMadd || isGhunnah || isIkhfaIqlab || isQalqalah;
@@ -2360,116 +2472,143 @@
 
         if (!ht) {
           if (isQalqalah) {
-            tajErrors++;
-            if (wi) { wi.tajErr++; wi.issues.push('Pantulan Qalqalah tidak terdengar jelas.'); }
-            allTips.push({ kind: 'qalqalah', wordIdx: primaryW, text: `Qalqalah kurang memantul di "${wiText}"` });
+            tajErrWeight += 0.55;
+            if (wi) { wi.tajErr += 0.55; wi.issues.push('Pantulan Qalqalah kurang terdengar jelas.'); }
+            allTips.push({ kind: 'qalqalah', wordIdx: primaryW, text: `Perjelas pantulan Qalqalah pada "${wiText}"` });
+          } else if (isMadd) {
+            maddMissedCount++;
+            tajErrWeight += 0.9;
+            if (wi) { wi.tajErr += 0.9; wi.issues.push('Panjang Mad belum terdengar jelas.'); }
+            allTips.push({ kind: 'mad', wordIdx: primaryW, text: `Panjang Mad kurang terdengar pada "${wiText}"` });
+          } else if (isVow) {
+            harakatErrors++;
+            if (wi) { wi.harakatErr++; wi.issues.push(`Harakat "${et.c}" belum terdengar jelas.`); }
+            allTips.push({ kind: 'harakat', wordIdx: primaryW, text: `Periksa harakat pada "${wiText}"` });
           } else {
-            if (wi) { wi.fatalCount++; wi.issues.push(`Huruf/bunyi "${et.c}" terlewat atau belum terdengar.`); }
-            if (isVow) harakatErrors++;
+            if (wi) { wi.missedCount++; wi.issues.push(`Huruf "${et.c}" terlewat atau kurang terdengar.`); }
           }
-          return;
+          continue;
         }
 
         if (et.c === ht.c) {
           wordHitUnits += 1;
           if (wi) wi.exactTok++;
-          if (TAJ_EL.has(et.c) && et.n >= 2) {
-            const diff = ht.n - et.n;
-            const isMaddThabiiMissed = isMadd && et.n === 2 && ht.n < 2;
-            const isShortGhunnah = (isGhunnah || isIkhfaIqlab) && ht.n <= 1;
-            const threshold = 2;
-            if (isMaddThabiiMissed) {
-              maddThabiiErrors++; tajErrors++;
-              if (wi) { wi.tajErr++; wi.fatalCount += isStrict ? 1 : 0; wi.issues.push(`Madd Thabi'i (2 harakat) dibaca pendek (~${ht.n}).`); }
-              allTips.push({ kind: 'mad_thabii', wordIdx: primaryW, text: `Madd Thabi'i kurang panjang pada "${wiText}"` });
-            } else if (isShortGhunnah) {
-              tajErrors++;
-              if (wi) { wi.tajErr++; wi.issues.push('Dengung (Ghunnah/Ikhfa) terlalu pendek atau putus.'); }
-              allTips.push({ kind: 'dengung', wordIdx: primaryW, text: `Dengung kurang tahan pada "${wiText}"` });
-            } else if (Math.abs(diff) >= threshold) {
-              tajErrors++;
+          if ((TAJ_EL.has(et.c) || et.isLin) && et.maxLen >= 2) {
+            // Untuk Mad Lin, gabungkan semua pengulangan 'و'/'ي' yang mungkin terselip tepat di sebelah kanan
+            let heardCount = ht.n;
+            if (et.isLin) {
+              for (let k = 0; k < inserted.length; k++) {
+                const ins = inserted[k];
+                if (ins.nearExp === ei || ins.nearExp === ei + 1) {
+                  const ih = heardToks[ins.hj];
+                  if (ih && ih.c === et.c) heardCount += ih.n;
+                }
+              }
+            }
+            if (heardCount < et.minLen) {
+              const isNear = heardCount === et.minLen - 1;
+              const weight = isNear ? 0.45 : 1.0;
+              tajErrWeight += weight;
+              if (et.rule === 'madd_thabii' && !isNear) maddMissedCount++;
               const label = isMadd ? 'Mad' : isIkhfaIqlab ? 'Ikhfa/Iqlab' : 'Ghunnah';
-              const dirTxt = diff < 0 ? 'kurang panjang' : 'terlalu panjang';
-              if (wi) { wi.tajErr++; wi.issues.push(`${label} ${dirTxt} (target ~${et.n}, terdengar ~${ht.n}).`); }
-              allTips.push({ kind: isMadd ? 'mad' : 'dengung', wordIdx: primaryW, text: `${label} ${dirTxt} pada "${wiText}"` });
+              if (wi) {
+                wi.tajErr += weight;
+                wi.issues.push(isNear
+                  ? `${label} terdengar agak singkat (target ${et.minLen}–${et.maxLen} harakat).`
+                  : `${label} kurang panjang (target ${et.minLen}–${et.maxLen}, terdengar ~${heardCount}).`);
+              }
+              allTips.push({ kind: isMadd ? 'mad' : 'dengung', wordIdx: primaryW, text: `${label} agak singkat pada "${wiText}"` });
+            } else if (heardCount > et.maxLen) {
+              tajErrWeight += 0.55;
+              const label = isMadd ? 'Mad' : isIkhfaIqlab ? 'Ikhfa/Iqlab' : 'Ghunnah';
+              if (wi) {
+                wi.tajErr += 0.55;
+                wi.issues.push(`${label} terdengar agak terlalu panjang (rentang wajar ${et.minLen}–${et.maxLen}, terdengar ~${heardCount}).`);
+              }
+              allTips.push({ kind: isMadd ? 'mad' : 'dengung', wordIdx: primaryW, text: `${label} agak kepanjangan pada "${wiText}"` });
             }
           }
         } else if (isVow && HARAKAT_SET.has(ht.c)) {
           harakatErrors++;
-          wordHitUnits += 0.2;
+          wordHitUnits += 0.15;
           const vName = c => c === 'َ' ? 'Fathah' : c === 'ِ' ? 'Kasrah' : 'Dammah';
-          if (wi) { wi.fatalCount++; wi.issues.push(`Harakat tertukar (Lahn Jali): seharusnya ${vName(et.c)}, terdengar ${vName(ht.c)}.`); }
-          allTips.push({ kind: 'harakat', wordIdx: primaryW, text: `Salah harakat pada "${wiText}" (${vName(et.c)} → ${vName(ht.c)})` });
+          if (wi) { wi.harakatErr++; wi.issues.push(`Harakat terdengar berbeda: seharusnya ${vName(et.c)}, terdengar ${vName(ht.c)}.`); }
+          allTips.push({ kind: 'harakat', wordIdx: primaryW, text: `Periksa harakat pada "${wiText}" (${vName(et.c)} → ${vName(ht.c)})` });
         } else if (isCons && isArabicConsonant(ht.c)) {
           makhrajErrors++;
-          wordHitUnits += 0.35;
+          wordHitUnits += 0.4;
           const g1 = getMakhrajGroupIdx(et.c), g2 = getMakhrajGroupIdx(ht.c);
           const groupNote = (g1 >= 0 && g1 === g2) ? ` [${MAKHRAJ_GROUP_NAME[g1]}]` : '';
           if (wi) {
             wi.makhrajErr++;
-            if (isStrict) wi.fatalCount++;
-            wi.issues.push(`Huruf tertukar${groupNote}: seharusnya "${et.c}", terdengar "${ht.c}".`);
+            wi.issues.push(`Periksa makhraj${groupNote}: target "${et.c}", terdengar "${ht.c}".`);
           }
-          allTips.push({ kind: 'makhraj', wordIdx: primaryW, text: `Makhraj "${et.c}" → "${ht.c}" pada "${wiText}"` });
+          allTips.push({ kind: 'makhraj', wordIdx: primaryW, text: `Periksa makhraj "${et.c}" → "${ht.c}" pada "${wiText}"` });
         } else {
           if (wi) {
-            if (isTajCheck) { wi.tajErr++; tajErrors++; }
-            else { wi.fatalCount++; }
+            if (isTajCheck) { wi.tajErr += 0.65; tajErrWeight += 0.65; }
+            else { wi.missedCount++; }
             wi.issues.push(`Bunyi "${et.c}" terdengar sebagai "${ht.c}".`);
           }
         }
-      });
+      }
 
       let extraPenalty = 0;
       let tawalludCount = 0;
-      inserted.forEach(ins => {
+      for (let k = 0; k < inserted.length; k++) {
+        const ins = inserted[k];
         const ht = heardToks[ins.hj];
-        if (!ht) return;
+        if (!ht) continue;
         const nearExp = expToks[ins.nearExp];
+        // Abaikan ekstra و/ي di sebelah token Mad Lin atau ekstra simbol mad di sebelah token mad yang sama
+        if (nearExp && nearExp.isLin && ht.c === nearExp.c) continue;
+        if (nearExp && TAJ_MADD.has(nearExp.c) && ht.c === nearExp.c) continue;
+
         const wi = nearExp && nearExp.w >= 0 ? wordInfos[nearExp.w] : null;
         const wiText = wi ? wi.t : '';
         if (ht.c === 'ڇ') {
-          tawalludCount++; tajErrors++;
-          extraPenalty += isStrict ? 1.2 : 0.6;
-          if (wi) { wi.tajErr++; wi.issues.push('Pantulan ekstra (Tawallud) pada huruf yang bukan Qalqalah.'); }
+          tawalludCount++;
+          tajErrWeight += 0.6;
+          extraPenalty += 0.45;
+          if (wi) { wi.tajErr += 0.6; wi.issues.push('Terdengar pantulan berlebih (Tawallud) di luar huruf Qalqalah.'); }
           allTips.push({ kind: 'tawallud', wordIdx: wi ? wi.idx : 0, text: `Pantulan berlebih pada "${wiText}"` });
-        } else {
-          extraPenalty += isStrict ? 0.9 : 0.45;
-          if (wi && isArabicConsonant(ht.c)) {
-            wi.issues.push(`Ada bunyi tambahan "${ht.c}".`);
-          }
+        } else if (isArabicConsonant(ht.c)) {
+          extraPenalty += 0.4;
+          if (wi) wi.issues.push(`Ada bunyi tambahan "${ht.c}".`);
         }
-      });
+      }
 
       const wordDenom = Math.max(1, totalWordUnits + extraPenalty);
-      const wordPillar = Math.max(0, Math.min(100, Math.round((wordHitUnits / wordDenom) * 100 - harakatErrors * (isStrict ? 6 : 3))));
+      const wordPillar = Math.max(0, Math.min(100, Math.round((wordHitUnits / wordDenom) * 100 - harakatErrors * 2.5)));
       const makhrajPillar = totalConsonants > 0
-        ? Math.max(0, Math.min(100, Math.round(100 * (1 - makhrajErrors / Math.max(4, totalConsonants * (isStrict ? 0.45 : 0.7))))))
+        ? Math.max(0, Math.min(100, Math.round(100 * (1 - makhrajErrors / Math.max(7, totalConsonants * 0.9)))))
         : 100;
       const tajPillar = totalTajPoints > 0
-        ? Math.max(0, Math.min(100, Math.round(100 * (1 - tajErrors / Math.max(3, totalTajPoints * (isStrict ? 0.75 : 1.05))))))
+        ? Math.max(0, Math.min(100, Math.round(100 * (1 - tajErrWeight / Math.max(5, totalTajPoints * 1.25)))))
         : 100;
 
-      let finalScore = Math.round(wordPillar * 0.50 + makhrajPillar * 0.25 + tajPillar * 0.25);
+      const finalScore = Math.round(wordPillar * 0.50 + makhrajPillar * 0.25 + tajPillar * 0.25);
 
-      const hasLahnJali = harakatErrors > 0 || maddThabiiErrors > 0;
-      if (isStrict && hasLahnJali) finalScore = Math.min(finalScore, 84);
-      if (isStrict && makhrajErrors > 0) finalScore = Math.min(finalScore, 89);
-
-      wordInfos.forEach(wi => {
+      for (let i = 0; i < wordInfos.length; i++) {
+        const wi = wordInfos[i];
         const ratio = wi.totalTok > 0 ? wi.exactTok / wi.totalTok : 1;
-        if (wi.fatalCount > 0 || ratio < 0.55) wi.color = 'r';
-        else if (wi.makhrajErr > 0 || wi.tajErr > 0 || ratio < (isStrict ? 0.90 : 0.80)) wi.color = 'y';
+        if (wi.missedCount >= 2 || wi.harakatErr >= 2 || ratio < 0.50) wi.color = 'r';
+        else if (wi.missedCount >= 1 || wi.harakatErr >= 1 || wi.makhrajErr >= 1 || wi.tajErr >= 0.45 || ratio < 0.78) wi.color = 'y';
         else wi.color = 'g';
-      });
+      }
 
       return {
-        finalScore,
-        wordPillar, makhrajPillar, tajPillar,
-        harakatErrors, makhrajErrors, tajErrors, maddThabiiErrors,
-        extraCount: inserted.length, tawalludCount,
-        hasLahnJali,
-        wordInfos,
+        finalScore: finalScore,
+        wordPillar: wordPillar,
+        makhrajPillar: makhrajPillar,
+        tajPillar: tajPillar,
+        harakatErrors: harakatErrors,
+        makhrajErrors: makhrajErrors,
+        tajErrors: Math.round(tajErrWeight * 10) / 10,
+        maddMissedCount: maddMissedCount,
+        extraCount: inserted.length,
+        tawalludCount: tawalludCount,
+        wordInfos: wordInfos,
         tips: allTips
       };
     }
@@ -2536,13 +2675,13 @@
         const avg = Math.round(list.reduce((s, e) => s + e.score, 0) / list.length);
         const tagCounts = {};
         list.forEach(e => (e.weakTags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
-        const topWeak = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k).join(', ');
-        sumBox.innerHTML = `Total setoran: <strong>${list.length}</strong> • Rata-rata skor: <strong>${avg}%</strong>` + (topWeak ? `<br>Paling sering perlu latihan: <strong>${topWeak}</strong>` : '');
+        const topWeak = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(pair => pair[0]).join(', ');
+        sumBox.innerHTML = `Total setoran: <strong>${list.length}</strong> • Rata-rata skor: <strong>${avg}%</strong>` + (topWeak ? `<br>Sering perlu dilatih: <strong>${topWeak}</strong>` : '');
         list.forEach(e => {
-          const badge = e.score >= 85 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : e.score >= 60 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+          const badge = e.score >= 82 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : e.score >= 58 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300';
           const row = document.createElement('div');
           row.className = 'bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs';
-          row.innerHTML = `<div><div class="font-bold text-slate-800">${e.target}</div><div class="text-slate-500">${e.date} • ${e.engine} (${e.strict})</div>${e.weakTags && e.weakTags.length ? `<div class="text-rose-700 font-semibold mt-0.5">Perlu ulang: ${e.weakTags.join(', ')}</div>` : ''}</div><span class="font-bold px-2.5 py-1 rounded-full border ${badge}">${e.score}%</span>`;
+          row.innerHTML = `<div><div class="font-bold text-slate-800">${e.target}</div><div class="text-slate-500">${e.date} • ${e.engine}</div>${e.weakTags && e.weakTags.length ? `<div class="text-amber-800 font-semibold mt-0.5">Catatan: ${e.weakTags.join(', ')}</div>` : ''}</div><span class="font-bold px-2.5 py-1 rounded-full border ${badge}">${e.score}%</span>`;
           container.appendChild(row);
         });
       }
@@ -2577,25 +2716,6 @@
       }
     }
 
-    function setStrictMode(level) {
-      playClickSound();
-      strictMode = level;
-      const kBtn = document.getElementById('strictKidBtn');
-      const sBtn = document.getElementById('strictExamBtn');
-      const badge = document.getElementById('modeStrictBadge');
-      if (level === 'strict') {
-        sBtn.className = 'flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-emerald-600 text-white border-emerald-700 text-xs';
-        kBtn.className = 'flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-white text-slate-600 border-slate-200 text-xs';
-        badge.className = 'text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full';
-        badge.textContent = '🎯 Setoran Ketat';
-      } else {
-        kBtn.className = 'flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-sky-500 text-white border-sky-600 text-xs';
-        sBtn.className = 'flex-1 py-1.5 px-2 rounded-lg font-bold border-2 bg-white text-slate-600 border-slate-200 text-xs';
-        badge.className = 'text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-300 px-2.5 py-0.5 rounded-full';
-        badge.textContent = '🌱 Ramah Anak';
-      }
-    }
-
     async function openRecitationSetup() {
       stopAllMurattal(); playClickSound();
       const sel = document.getElementById('reciteSurahSelect');
@@ -2622,6 +2742,7 @@
       document.getElementById('gameScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('recitationScreen').classList.remove('hidden');
+      document.getElementById('headerStarBadge').classList.remove('hidden');
 
       if (reciteEngine === 'tajweed' && tajState === 'idle') {
         ensureTajweedLoaded(true);
@@ -2682,10 +2803,10 @@
       const surah = QURAN_DATA.find(s => s.id === reciteSurahId) || QURAN_DATA[0];
       if (reciteScope === 'ayah') {
         const ayah = surah.ayahs[reciteAyahIdx] || surah.ayahs[0];
-        return { surah, ayahsList: [ayah], arabicText: ayah.ar, latinText: ayah.lat, label: `Surat ${surah.name} • Ayat ke-${ayah.num}`, ayahNumber: ayah.num };
+        return { surah: surah, ayahsList: [ayah], arabicText: ayah.ar, latinText: ayah.lat, label: `Surat ${surah.name} • Ayat ke-${ayah.num}`, ayahNumber: ayah.num };
       }
       return {
-        surah, ayahsList: surah.ayahs,
+        surah: surah, ayahsList: surah.ayahs,
         arabicText: surah.ayahs.map(a => `${a.ar} ﴿${a.num}﴾`).join(' '),
         latinText: surah.ayahs.map(a => `(${a.num}) ${a.lat}`).join(' • '),
         label: `Surat ${surah.name} • Lengkap (${surah.ayahs.length} Ayat)`, ayahNumber: null
@@ -2802,11 +2923,8 @@
       stopRecitationCleanup();
       resetRecitationState();
 
-      if (reciteEngine === 'tajweed') {
-        await startTajweedRecording();
-      } else {
-        startWebSpeechRecording();
-      }
+      if (reciteEngine === 'tajweed') await startTajweedRecording();
+      else startWebSpeechRecording();
     }
 
     // --- JALUR A: REKAMAN RAW AUDIO UNTUK MODEL TAJWID v2 ---
@@ -2876,7 +2994,6 @@
         }
       }, 250);
 
-      // Deteksi Safari / iOS: utamakan audio/mp4 dan start() tanpa timeslice agar container MP4 utuh
       const ua = navigator.userAgent || '';
       const isAppleWebKit = /iPhone|iPad|iPod/i.test(ua) || (/Safari/i.test(ua) && !/Chrome|Chromium|Android|Edg/i.test(ua));
       const mimeCandidates = isAppleWebKit
@@ -2903,11 +3020,8 @@
 
       mediaRecorder = rec;
       try {
-        if (isAppleWebKit) {
-          rec.start();
-        } else {
-          rec.start(250);
-        }
+        if (isAppleWebKit) rec.start();
+        else rec.start(250);
       } catch (err) {
         stream.getTracks().forEach(t => t.stop());
         stopLiveMeters();
@@ -2927,7 +3041,7 @@
       const bannerTxt = document.getElementById('analyzingText');
       banner.classList.remove('hidden');
       bannerTxt.textContent = 'Menyiapkan audio 16 kHz & memeriksa keheningan...';
-      document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan adik secara lokal...';
+      document.getElementById('micStatusText').textContent = '⏳ Memeriksa bacaan secara lokal...';
       if (isReciteTextHidden) toggleReciteTextVisibility();
 
       await new Promise(r => setTimeout(r, 50));
@@ -2976,16 +3090,16 @@
         const target = getCurrentReciteTarget();
         const wordEntries = [];
         target.ayahsList.forEach(a => {
-          a.ar.split(/\s+/).filter(Boolean).forEach(t => wordEntries.push({ t, a: a.num }));
+          a.ar.split(/\s+/).filter(Boolean).forEach(t => wordEntries.push({ t: t, a: a.num }));
         });
         const phResult = phonetizeWordList(wordEntries);
-        const analysis = analyzeTajweedResult(phResult, fullDecoded, strictMode);
+        const analysis = analyzeTajweedResult(phResult, fullDecoded);
 
         renderTajweedEvaluation(target, phResult, analysis, fullDecoded, {
-          engineLabel: 'Tajwid AI v2 (Lokal)',
-          elapsedMs,
+          engineLabel: 'Tajwid AI v2 (Lokal • Seimbang)',
+          elapsedMs: elapsedMs,
           chunksCount: chunks.length,
-          avgConf
+          avgConf: avgConf
         });
       } catch (err) {
         if (mySession !== recSession) return;
@@ -3099,8 +3213,8 @@
       if (!spoken) { renderEmptyAudioError('webspeech'); return; }
       const target = getCurrentReciteTarget();
       const words = [];
-      target.ayahsList.forEach(a => a.ar.split(/\s+/).filter(Boolean).forEach(t => words.push({ t, n: normalizeArabic(t), a: a.num })));
-      const T = []; words.forEach((w, wi) => { for (const c of w.n) T.push({ c, wi }); });
+      target.ayahsList.forEach(a => a.ar.split(/\s+/).filter(Boolean).forEach(t => words.push({ t: t, n: normalizeArabic(t), a: a.num })));
+      const T = []; words.forEach((w, wi) => { for (const c of w.n) T.push({ c: c, wi: wi }); });
       const S = [...spoken.replace(/\s+/g, '')];
       const n = T.length, m = S.length;
       const hits = words.map(() => 0), lens = words.map(w => w.n.length);
@@ -3118,13 +3232,13 @@
       let hSum = 0, lSum = 0;
       const wordInfos = words.map((w, wi) => {
         const r = lens[wi] ? hits[wi] / lens[wi] : 1; hSum += hits[wi]; lSum += lens[wi];
-        return { idx: wi, t: w.t, a: w.a, color: r >= 0.8 ? 'g' : r >= 0.5 ? 'y' : 'r', issues: r >= 0.8 ? [] : ['Kata kurang jelas / terlewat (cek manual dengan audio Syekh Mishary).'], expStr: w.n, heardStr: '' };
+        return { idx: wi, t: w.t, a: w.a, color: r >= 0.78 ? 'g' : r >= 0.48 ? 'y' : 'r', issues: r >= 0.78 ? [] : ['Kata kurang jelas / terlewat (cek manual dengan audio Syekh Mishary).'], expStr: w.n, heardStr: '' };
       });
       const score = lSum ? Math.min(100, Math.round((100 * hSum) / (lSum + extra))) : 0;
-      renderTajweedEvaluation(target, { phStr: '', words }, {
+      renderTajweedEvaluation(target, { phStr: '', words: words }, {
         finalScore: score, wordPillar: score, makhrajPillar: null, tajPillar: null,
-        harakatErrors: 0, makhrajErrors: 0, tajErrors: 0, maddThabiiErrors: 0, extraCount: extra, tawalludCount: 0,
-        hasLahnJali: false, wordInfos, tips: []
+        harakatErrors: 0, makhrajErrors: 0, tajErrors: 0, maddMissedCount: 0, extraCount: extra, tawalludCount: 0,
+        wordInfos: wordInfos, tips: []
       }, spokenRaw, { engineLabel: 'Mode Ringan (Web Speech — tanpa cek panjang tajwid)', elapsedMs: 0, chunksCount: 1, avgConf: 0 });
     }
 
@@ -3158,7 +3272,7 @@
       }
       pctEl.textContent = `${value}%`;
       barEl.style.width = `${value}%`;
-      barEl.className = `h-full rounded-full transition-all ${value >= 80 ? 'bg-emerald-500' : value >= 55 ? 'bg-amber-400' : 'bg-rose-500'}`;
+      barEl.className = `h-full rounded-full transition-all ${value >= 78 ? 'bg-emerald-500' : value >= 55 ? 'bg-amber-400' : 'bg-rose-500'}`;
       noteEl.textContent = noteText;
     }
 
@@ -3173,14 +3287,14 @@
       card.classList.remove('hidden');
       document.getElementById('wiWordAr').textContent = wi.t;
       const badge = document.getElementById('wiStatusBadge');
-      if (wi.color === 'g') { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'; badge.textContent = '✔ Tepat'; }
-      else if (wi.color === 'y') { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300'; badge.textContent = '⚠ Kurang Tepat'; }
-      else { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300'; badge.textContent = '✖ Perlu Diperbaiki'; }
+      if (wi.color === 'g') { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'; badge.textContent = '✔ Baik'; }
+      else if (wi.color === 'y') { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300'; badge.textContent = '⚠ Perlu Dicek'; }
+      else { badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300'; badge.textContent = '✖ Perlu Diulang'; }
 
       const ul = document.getElementById('wiIssuesList');
       ul.innerHTML = wi.issues.length
         ? wi.issues.map(txt => `<li class="flex items-start gap-1.5"><span>•</span><span>${txt}</span></li>`).join('')
-        : '<li class="text-emerald-700 font-semibold">✅ Huruf, harakat, dan durasi tajwid kata ini terdengar tepat!</li>';
+        : '<li class="text-emerald-700 font-semibold">✅ Huruf, harakat, dan durasi tajwid kata ini terdengar sesuai!</li>';
       document.getElementById('wiPhoneticLine').textContent = wi.expStr ? `Fonetik target: ${wi.expStr}  |  terdengar: ${wi.heardStr || '(tidak tertangkap)'}` : '';
     }
 
@@ -3207,18 +3321,18 @@
         htmlParts.push(`<span class="text-amber-600 mx-1 text-2xl">﴿${lastAyahNum}﴾</span>`);
       }
       document.getElementById('reciteArabicContainer').innerHTML = htmlParts.join(' ');
-      document.getElementById('micStatusText').textContent = 'Selesai! Ketuk kata berwarna untuk melihat rincian koreksi.';
+      document.getElementById('micStatusText').textContent = 'Selesai! Ketuk kata berwarna untuk melihat rincian.';
 
       const card = document.getElementById('reciteEvaluationCard');
       card.classList.remove('hidden');
       document.getElementById('threePillarsBox').classList.remove('hidden');
 
       setPillarUI('pillarWordPct', 'pillarWordBar', 'pillarWordNote', analysis.wordPillar,
-        analysis.harakatErrors ? `${analysis.harakatErrors} harakat salah` : analysis.extraCount ? `${analysis.extraCount} bunyi ekstra` : 'Kata & harakat jelas');
+        analysis.harakatErrors ? `${analysis.harakatErrors} catatan harakat` : analysis.extraCount ? 'Ada bunyi tambahan kecil' : 'Kata & harakat baik');
       setPillarUI('pillarMakhrajPct', 'pillarMakhrajBar', 'pillarMakhrajNote', analysis.makhrajPillar,
-        analysis.makhrajErrors ? `${analysis.makhrajErrors} makhraj tertukar` : 'Makhraj huruf terjaga');
+        analysis.makhrajErrors ? `${analysis.makhrajErrors} makhraj perlu dicek` : 'Makhraj huruf terjaga');
       setPillarUI('pillarTajPct', 'pillarTajBar', 'pillarTajNote', analysis.tajPillar,
-        analysis.maddThabiiErrors ? `${analysis.maddThabiiErrors} Madd Thabi'i pendek` : analysis.tajErrors ? `${analysis.tajErrors} catatan tajwid` : 'Mad, ghunnah & qalqalah pas');
+        analysis.maddMissedCount ? `${analysis.maddMissedCount} mad kurang terdengar` : analysis.tajErrors > 0 ? `${analysis.tajErrors} catatan durasi ringan` : 'Mad, ghunnah & qalqalah sesuai');
 
       const emoji = document.getElementById('evalBadgeEmoji');
       const title = document.getElementById('evalTitle');
@@ -3226,21 +3340,23 @@
       const pill = document.getElementById('evalScorePill');
       document.getElementById('evalEngineUsedLabel').textContent = `${meta.engineLabel}${meta.elapsedMs ? ` • ${meta.elapsedMs} ms` : ''}`;
 
-      if (score >= 85 && !analysis.hasLahnJali) {
+      if (score >= 82) {
         card.className = 'rounded-3xl p-5 border-2 border-emerald-400 bg-emerald-50 mt-4 animate-pop';
-        emoji.textContent = '🌟'; title.textContent = 'MasyaAllah, Bacaan Sangat Bagus!';
+        emoji.textContent = '🌟'; title.textContent = 'MasyaAllah, Bacaan Baik & Sesuai!';
         title.className = 'font-bold text-lg sm:text-xl text-emerald-900';
-        sub.textContent = 'Kata, harakat, makhraj, dan durasi tajwid sudah sangat baik!';
+        sub.textContent = analysis.tips.length
+          ? 'Secara umum makhraj & tajwid sudah bagus! Tetap simak catatan kecil bila ada bersama guru atau orang tua.'
+          : 'Huruf, harakat, makhraj, dan rentang tajwid terdengar sangat baik!';
         pill.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-emerald-500 bg-emerald-100 text-emerald-800';
-        pill.textContent = `Mumtaz: ${score}%`;
+        pill.textContent = `Baik: ${score}%`;
         playCorrectSound();
         if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } });
-      } else if (score >= 60) {
+      } else if (score >= 58) {
         card.className = 'rounded-3xl p-5 border-2 border-amber-400 bg-amber-50 mt-4 animate-pop';
         emoji.textContent = '✨';
-        title.textContent = analysis.hasLahnJali ? "Hampir Bagus — Perbaiki Harakat / Madd Thabi'i!" : 'Bagus, Yuk Haluskan Bagian Kuning!';
+        title.textContent = 'Cukup Baik, Yuk Haluskan Lagi!';
         title.className = 'font-bold text-lg sm:text-xl text-amber-900';
-        sub.textContent = 'Ketuk kata berwarna kuning/merah di atas untuk melihat bagian yang perlu diperbaiki.';
+        sub.textContent = 'Sebagian besar sudah benar. Ketuk kata kuning/merah di atas untuk menyimak bagian yang perlu diasah.';
         pill.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-amber-400 bg-amber-100 text-amber-800';
         pill.textContent = `Cukup: ${score}%`;
         playTone(523.25, 'sine', 0.2);
@@ -3250,39 +3366,39 @@
         title.className = 'font-bold text-lg sm:text-xl text-rose-900';
         sub.textContent = 'Dengarkan dulu contoh Syekh Mishary Rashid, lalu baca ulang ya!';
         pill.className = 'px-4 py-1.5 rounded-full font-bold text-sm border-2 border-rose-400 bg-rose-100 text-rose-800';
-        pill.textContent = `Perlu Latihan: ${score}%`;
+        pill.textContent = `Latihan: ${score}%`;
         playWrongSound();
       }
 
       const fix = document.getElementById('reciteFixList');
       const weakTags = [];
-      if (analysis.harakatErrors > 0) weakTags.push('Harakat (Lahn Jali)');
-      if (analysis.maddThabiiErrors > 0) weakTags.push("Madd Thabi'i");
-      if (analysis.makhrajErrors > 0) weakTags.push('Makhraj Huruf');
+      if (analysis.harakatErrors > 0) weakTags.push('Harakat');
+      if (analysis.maddMissedCount > 0) weakTags.push('Panjang Mad');
+      if (analysis.makhrajErrors > 0) weakTags.push('Makhraj');
       if (analysis.tawalludCount > 0) weakTags.push('Tawallud');
-      if (analysis.tajErrors > analysis.maddThabiiErrors + analysis.tawalludCount) weakTags.push('Durasi Tajwid');
+      if (analysis.tajErrors > 0.6 && weakTags.indexOf('Panjang Mad') === -1) weakTags.push('Durasi Tajwid');
 
       const badWords = analysis.wordInfos.filter(w => w.color !== 'g');
       fix.classList.remove('hidden');
       if (!badWords.length && !analysis.tips.length) {
-        fix.innerHTML = '<span class="text-emerald-700 font-bold">✅ Semua kata, makhraj, dan durasi tajwid terdengar rapi. Pertahankan!</span>';
+        fix.innerHTML = '<span class="text-emerald-700 font-bold">✅ Semua kata, makhraj, dan durasi tajwid terdengar sesuai. Pertahankan ya!</span>';
       } else {
         const lines = [];
         if (analysis.tips.length) {
-          lines.push('<div class="font-bold text-slate-800">📝 Catatan Perbaikan Utama:</div>');
+          lines.push('<div class="font-bold text-slate-800">📝 Catatan untuk Disimak Bersama Guru/Ortu:</div>');
           analysis.tips.slice(0, 6).forEach(tp => {
-            lines.push(`<div class="pl-2 text-rose-800">• ${tp.text}</div>`);
+            lines.push(`<div class="pl-2 text-amber-900">• ${tp.text}</div>`);
           });
         }
         if (reciteScope === 'full') {
           const weakAyahNums = [...new Set(badWords.map(w => w.a))];
           if (weakAyahNums.length) {
-            lines.push('<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-800">🔁 Ulangi ayat:</span> ' +
+            lines.push('<div class="pt-1 flex flex-wrap items-center gap-1.5"><span class="font-bold text-slate-800">🔁 Simak ayat:</span> ' +
               weakAyahNums.map(num => `<button type="button" onclick="playReciteAyahRef(${num}, this)" class="btn-kid bg-sky-100 border-2 border-sky-300 text-sky-800 font-bold px-2.5 py-1 rounded-xl text-xs">🔊 Ayat ${num}</button>`).join('') + '</div>');
           }
         } else if (badWords.length) {
           lines.push('<div class="pt-1"><span class="font-bold text-slate-800">🔁 Fokus kata:</span> ' +
-            badWords.map(w => `<button type="button" onclick="inspectWord(${w.idx})" class="arabic-text text-xl font-bold text-rose-700 underline mx-1">${w.t}</button>`).join(' ') + '</div>');
+            badWords.map(w => `<button type="button" onclick="inspectWord(${w.idx})" class="arabic-text text-xl font-bold text-amber-800 underline mx-1">${w.t}</button>`).join(' ') + '</div>');
         }
         fix.innerHTML = lines.join('');
       }
@@ -3291,7 +3407,7 @@
         document.getElementById('debugPhoneticDetails').classList.remove('hidden');
         document.getElementById('dbgTargetPh').textContent = phResult.phStr;
         document.getElementById('dbgHeardPh').textContent = heardStr;
-        document.getElementById('dbgMeta').textContent = `Potongan audio: ${meta.chunksCount} • Keyakinan rata-rata CTC: ${meta.avgConf}% • Waktu proses: ${meta.elapsedMs} ms • Mode: ${strictMode}`;
+        document.getElementById('dbgMeta').textContent = `Potongan audio: ${meta.chunksCount} • Keyakinan CTC: ${meta.avgConf}% • Waktu: ${meta.elapsedMs} ms • Catatan: Makhraj ${analysis.makhrajErrors}, Harakat ${analysis.harakatErrors}, Tajwid ${analysis.tajErrors}`;
       }
 
       const playBtn = document.getElementById('playChildRecordingBtn');
@@ -3303,14 +3419,13 @@
       else recheckBtn.classList.add('hidden');
 
       document.getElementById('approveReciteBtn').textContent =
-        (score >= 85 && !analysis.hasLahnJali) ? '⭐ Ambil Bintang (+1)' : '⭐ Disetujui Ayah/Bunda (+1)';
+        score >= 82 ? '⭐ Ambil Bintang (+1)' : '⭐ Disetujui Ayah/Bunda (+1)';
 
       saveReciteHistoryEntry({
         target: target.label,
-        score,
+        score: score,
         engine: reciteEngine === 'tajweed' ? 'Tajwid AI' : 'Web Speech',
-        strict: strictMode === 'strict' ? 'Ketat' : 'Ramah Anak',
-        weakTags,
+        weakTags: weakTags,
         date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
       });
     }
